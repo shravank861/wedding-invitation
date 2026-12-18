@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=21">
   <script>document.documentElement.classList.add("js", "is-sealed");</script>
 </head>
 <body>
@@ -87,18 +87,6 @@
             <path class="fold-line" d="M0 0L50 50L100 0"/>
             <path class="fold-line fold-line-b" d="M0 100L50 58L100 100"/>
           </svg>
-          <div class="pocket-text">
-            <p class="pocket-mark">
-              <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
-              <span data-cfg="cover.blessingMark"></span>
-              <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
-            </p>
-            <p class="envelope-names">
-              <span data-person="groom"></span>
-              <em data-cfg="copy.and"></em>
-              <span data-person="bride"></span>
-            </p>
-          </div>
         </div>
 
         <div class="flap" id="flap">
@@ -116,6 +104,20 @@
             </div>
           </div>
           <div class="flap-face flap-back" aria-hidden="true"><div class="flap-liner"></div></div>
+        </div>
+
+        <!-- Outside .pocket so filter/clip-path cannot crop script names; below seal in paint order -->
+        <div class="pocket-text" aria-hidden="true">
+          <p class="pocket-mark">
+            <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
+            <span data-cfg="cover.blessingMark"></span>
+            <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
+          </p>
+          <p class="envelope-names">
+            <span data-person="groom"></span>
+            <em data-cfg="copy.and"></em>
+            <span data-person="bride"></span>
+          </p>
         </div>
 
         <button type="button" class="seal" id="sealBtn" aria-label="Open the invitation">
@@ -303,7 +305,7 @@
     <div class="panel"><p>Kindly enable JavaScript to receive this invitation.</p></div>
   </noscript>
 
-  <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=20"></script>
+  <script src="js/app.js?v=20"></script>
 </body>
 </html>

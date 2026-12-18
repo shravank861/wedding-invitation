@@ -73,7 +73,7 @@ window.INVITE = {
     /* Countdown aims at the pheras. Year is 2027 so the live counter stays ahead of today. */
     iso: "2027-01-26T22:00:00+05:30",
     endIso: "2027-01-27T01:00:00+05:30",
-    dateLine: { en: "Tuesday, 26 January 2027", hi: "मंगलवार, 26 जनवरी 2027" },
+    dateLine: { en: "Tuesday\n26 January 2027", hi: "मंगलवार\n26 जनवरी 2027" },
     muhurat: {
       en: "Baraat 6:00 PM  ·  Pheras 10:00 PM",
       hi: "बारात सायं 6:00  ·  फेरे रात्रि 10:00",
@@ -91,8 +91,8 @@ window.INVITE = {
       hi: "मिशन चौक के पास, ब्लॉक रोड, गोड्डा, झारखंड 814133",
     },
     note: {
-      en: "The wedding feast and reception will follow the pheras at the same venue.",
-      hi: "फेरों के उपरांत इसी स्थल पर प्रीतिभोज एवं स्वागत समारोह आयोजित है।",
+      en: "Dinner and reception follow the pheras here.",
+      hi: "फेरों के बाद यहीं प्रीतिभोज होगा।",
     },
     mapAddress: "Hotel Vrindavan, Near Mission Chowk, Godda, Jharkhand 814133",
     mapUrl:
@@ -101,10 +101,10 @@ window.INVITE = {
   },
 
   /* Drop an mp3 in /audio and set the path. Empty uses a soft tanpura drone.
-     Current: soft Hindu wedding shehnai (CC0) — freesound.org/people/bobv2/sounds/395024 */
+     Shri Krishna Govind Hare Murari — soft bhajan for Sacred Rituals */
   audio: {
-    src: "audio/shehnai-wedding.mp3",
-    volume: 0.3,
+    src: "audio/hare-murari.mp3",
+    volume: 0.28,
   },
 
   sections: {
@@ -119,10 +119,10 @@ window.INVITE = {
 
   cover: {
     kicker: { en: "By the grace of Shri Ganesh", hi: "श्री गणेश की कृपा से" },
-    invitationLabel: { en: "Humbly inviting", hi: "सादर आमंत्रित" },
+    invitationLabel: { en: "Dear", hi: "प्रिय" },
     blessingMark: { en: "॥ शुभ विवाह ॥", hi: "॥ शुभ विवाह ॥" },
-    tapHint: { en: "Touch the seal to receive our invitation", hi: "निमंत्रण ग्रहण करने हेतु मुहर स्पर्श करें" },
-    scrollCue: { en: "The invitation awaits within", hi: "निमंत्रण भीतर प्रतीक्षारत है" },
+    tapHint: { en: "Touch the seal to open", hi: "खोलने हेतु मुहर छुएँ" },
+    scrollCue: { en: "Scroll for more", hi: "आगे देखें" },
     petals: 22,
   },
 
@@ -152,30 +152,30 @@ window.INVITE = {
     joy: { en: "With joy in our hearts", hi: "हर्षोल्लास सहित" },
     and: { en: "weds", hi: "संग" },
     request: {
-      en: "humbly request the honour of your gracious presence at their sacred wedding",
-      hi: "अपने शुभ विवाह के पावन अवसर पर आपको सादर आमंत्रित करते हैं",
+      en: "request the pleasure of your company at their wedding",
+      hi: "आपको अपने शुभ विवाह में सादर आमंत्रित करते हैं",
     },
     together: {
-      en: "Both families humbly request the honour of your gracious presence and blessings as their children unite in the sacred bond of matrimony",
-      hi: "इस पावन परिणय-बंधन के शुभ अवसर पर दोनों परिवार आपकी गरिमामयी उपस्थिति एवं शुभाशीर्वाद हेतु सादर प्रार्थी हैं",
+      en: "With joy, both families invite you to bless their children",
+      hi: "दोनों परिवार आपको सादर आमंत्रित करते हैं",
     },
     blessing: {
-      en: "With the divine grace of Shri Ganesh and the blessings of our elders",
-      hi: "श्री गणेश जी की असीम कृपा एवं पूज्य बुजुर्गों के आशीर्वाद से",
+      en: "With the blessings of Shri Ganesh and our elders",
+      hi: "श्री गणेश एवं बुजुर्गों के आशीर्वाद से",
     },
     enter: { en: "Come celebrate with us", hi: "आइए, उत्सव में शामिल हों" },
     letterTease: {
-      en: "Together with our families, we humbly seek your presence and blessings",
-      hi: "परिवारजनों सहित, आपकी उपस्थिति एवं आशीर्वाद की विनम्र प्रार्थना",
+      en: "We look forward to your blessings",
+      hi: "आपके आशीर्वाद की प्रतीक्षा है",
     },
     replyAs: { en: "With regards, {name}", hi: "सादर, {name}" },
     scratchAria: {
-      en: "Scratch the golden heart with your finger to reveal the auspicious date",
-      hi: "शुभ तिथि देखने हेतु सुनहरे हृदय को उंगली से धीरे से खुरचें",
+      en: "Scratch the heart to reveal the wedding date",
+      hi: "शुभ तिथि देखने हेतु हृदय को खुरचें",
     },
     scratchLead: {
-      en: "The auspicious muhurat awaits — scratch the heart gently to reveal it",
-      hi: "शुभ मुहूर्त प्रतीक्षारत है — हृदय को धीरे से खुरचकर देखें",
+      en: "Scratch the heart to reveal the date",
+      hi: "तिथि देखने हेतु हृदय खुरचें",
     },
     scratchHint: { en: "Scratch here", hi: "यहाँ खुरचें" },
     saveDate: { en: "The auspicious day", hi: "शुभ तिथि" },
@@ -195,38 +195,38 @@ window.INVITE = {
     celebrationsMark: { en: "॥ मांगलिक कार्यक्रम ॥", hi: "॥ मांगलिक कार्यक्रम ॥" },
     celebrationsTitle: { en: "Sacred Rituals", hi: "मंगल उत्सव" },
     celebrationsSub: {
-      en: "Each ritual a prayer, each moment a blessing — kindly grace them with your presence",
-      hi: "प्रत्येक रस्म एक प्रार्थना, प्रत्येक क्षण एक आशीर्वाद — कृपया पधारकर शोभा बढ़ाएँ",
+      en: "Join us for these sacred moments",
+      hi: "इन पावन क्षणों में शामिल हों",
     },
     attire: { en: "Attire", hi: "परिधान" },
     vowsMark: { en: "॥ सप्तपदी ॥", hi: "॥ सप्तपदी ॥" },
     vowsTitle: { en: "Seven Sacred Vows", hi: "सात पावन वचन" },
     vowsLead: {
-      en: "Kindly light a diya for each vow taken before Agni Dev, and bless the couple",
-      hi: "अग्निदेव के समक्ष लिए गए प्रत्येक वचन हेतु एक-एक दीप प्रज्वलित करें और नवदंपति को आशीर्वाद दें",
+      en: "Light a diya for each sacred vow",
+      hi: "प्रत्येक वचन हेतु एक दीप जलाएँ",
     },
     vowsDone: {
-      en: "With Agni Dev as witness, may these seven vows bind them for seven lifetimes.",
-      hi: "अग्निदेव साक्षी रहें — ये सात वचन उन्हें सात जन्मों तक साथ रखें।",
+      en: "May these vows bless them for a lifetime.",
+      hi: "ये वचन उन्हें जीवन भर आशीर्वाद दें।",
     },
     venueMark: { en: "॥ शुभ स्थल ॥", hi: "॥ शुभ स्थल ॥" },
     venueTitle: { en: "Where we unite", hi: "जहाँ बंधन होगा" },
     openMaps: { en: "Find the way", hi: "मार्ग देखें" },
     addCalendar: { en: "Save the date", hi: "तिथि सहेजें" },
-    rsvpTitle: { en: "Your presence is our blessing", hi: "आपकी उपस्थिति ही हमारा आशीर्वाद" },
+    rsvpTitle: { en: "We'd love to have you", hi: "आप आएँ, तो बहुत खुशी होगी" },
     rsvpLead: {
-      en: "Kindly let us know if you will grace the occasion. Our celebration is incomplete without your blessings.",
-      hi: "कृपया सूचित करें कि आप पधार सकेंगे। आपके आशीर्वाद के बिना यह उत्सव अधूरा है।",
+      en: "If you can come, our joy is complete — if not, your blessings mean just as much",
+      hi: "आ सकें तो हमारी खुशी पूरी — नहीं आ पाएँ तो भी आपके आशीर्वाद ही पर्याप्त हैं",
     },
-    accept: { en: "We shall gladly attend", hi: "हम अवश्य पधारेंगे" },
-    decline: { en: "Blessings from afar", hi: "दूर से शुभाशीष" },
-    closing: { en: "Eagerly awaiting your presence", hi: "दर्शनाभिलाषी" },
-    hashtag: "#ShravanWedsPriti",
+    accept: { en: "Joyfully attending", hi: "हम अवश्य पधारेंगे" },
+    decline: { en: "Sending blessings", hi: "आशीर्वाद भेजते हैं" },
+    closing: { en: "We look forward to seeing you", hi: "आपसे मिलने की प्रतीक्षा है" },
+    hashtag: "#PritiWedsShravan",
     footerNote: {
-      en: "With humble regards — the families of Shravan & Priti",
-      hi: "विनीत — श्रवण एवं प्रीति के परिवार",
+      en: "With love — families of Shravan & Priti",
+      hi: "सप्रेम — श्रवण एवं प्रीति के परिवार",
     },
-    reopen: { en: "Return to the envelope", hi: "निमंत्रण-पत्र पर लौटें" },
+    reopen: { en: "Back to the envelope", hi: "लिफाफे पर लौटें" },
   },
 
   /* The seven vows of the Saptapadi, one diya each. */
@@ -330,12 +330,12 @@ window.INVITE = {
   rsvp: {
     whatsapp: "917222949706",
     thankYou: {
-      en: "Thank you — your reply has reached us. We eagerly await the honour of welcoming you.",
-      hi: "धन्यवाद — आपका उत्तर हमें प्राप्त हुआ। आपके स्वागत की हमें उत्सुकता से प्रतीक्षा है।",
+      en: "Thank you — we look forward to welcoming you.",
+      hi: "धन्यवाद — आपका स्वागत करने की प्रतीक्षा है।",
     },
     declined: {
-      en: "Thank you for your kind words. Your blessings will be with us on the sacred day.",
-      hi: "आपके स्नेह के लिए धन्यवाद। पावन दिवस पर आपका आशीर्वाद हमारे साथ रहेगा।",
+      en: "Thank you — your blessings mean a lot to us.",
+      hi: "धन्यवाद — आपके आशीर्वाद हमारे लिए अनमोल हैं।",
     },
     /* Tokens: {name} {answer} {couple} {groom} {bride} {note}
        Prefer {couple} — it follows couple.order (bride-first / groom-first). */

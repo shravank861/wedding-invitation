@@ -460,7 +460,8 @@
   }
 
   function watchEvents() {
-    const cards = document.querySelectorAll("#events .event");
+    const cards = [...document.querySelectorAll("#events .event")];
+    if (!cards.length) return;
     if (!("IntersectionObserver" in window)) {
       cards.forEach((card) => card.classList.add("is-in"));
       return;
@@ -468,10 +469,12 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
-        observer.unobserve(entry.target);
+        const card = entry.target;
+        const index = cards.indexOf(card);
+        window.setTimeout(() => card.classList.add("is-in"), Math.max(0, index) * 70);
+        observer.unobserve(card);
       });
-    }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.02, rootMargin: "0px 0px 35% 0px" });
     cards.forEach((card) => observer.observe(card));
   }
 
@@ -627,7 +630,7 @@
         entry.target.classList.add("is-in");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px 25% 0px" });
     nodes.forEach((node) => observer.observe(node));
   }
 
