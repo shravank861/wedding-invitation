@@ -913,13 +913,14 @@ body:not(.lang-hi) .honorific {
 .family .parents {
   display: block;
   width: 100%;
+  max-width: 34ch;
   margin: 0 auto;
   padding: 0 2px;
-  font-size: clamp(0.8rem, 3.1vw, 0.94rem);
-  line-height: 1.2;
+  font-size: clamp(0.78rem, 3vw, 0.92rem);
+  line-height: 1.25;
   color: var(--ink);
   font-weight: 500;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .family .fine {
   margin-top: 4px;
@@ -1304,35 +1305,39 @@ body.lang-hi .save-tag {
 }
 .revealed .date-line {
   position: relative;
-  margin: 0;
-  max-width: 11ch;
+  margin: 2px 0 0;
+  max-width: 14ch;
   font-family: var(--script);
-  font-size: clamp(1.7rem, 8.2vw, 2.45rem);
+  font-size: clamp(1.95rem, 9.2vw, 2.75rem);
   line-height: 1.02;
   letter-spacing: 0;
   padding-inline-end: 0;
-  color: var(--maroon);
+  color: #9a6b1e;
+  background: linear-gradient(180deg, #c9a24e 0%, #8a5520 48%, #6e1230 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   text-align: center;
+  font-weight: 400;
   opacity: 0;
   animation:
     revealDateLine 1.35s cubic-bezier(0.16, 0.9, 0.2, 1) 0.35s both,
     dateShimmer 2.6s ease 1.6s infinite;
-  text-shadow:
-    0 0 22px rgba(228, 194, 122, 0.55),
-    0 1px 0 rgba(255, 248, 230, 0.45);
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 230, 0.55)) drop-shadow(0 0 12px rgba(201, 162, 78, 0.55));
 }
 body.lang-hi .revealed .date-line {
   font-family: var(--devanagari);
-  font-size: clamp(1.35rem, 6.5vw, 1.95rem);
-  max-width: 13ch;
+  font-size: clamp(1.55rem, 7.2vw, 2.2rem);
+  max-width: 15ch;
   animation:
     revealDateLine 1.35s cubic-bezier(0.16, 0.9, 0.2, 1) 0.35s both,
     dateShimmer 2.6s ease 1.6s infinite;
 }
 .revealed .muhurat {
-  margin-top: 8px;
-  font-size: clamp(0.7rem, 2.9vw, 0.86rem);
+  margin-top: 10px;
+  font-size: clamp(0.78rem, 3.2vw, 0.95rem);
   line-height: 1.35;
+  font-weight: 600;
   color: var(--maroon);
   text-align: center;
   opacity: 0;
@@ -1359,8 +1364,8 @@ body.lang-hi .revealed .date-line {
   100% { opacity: 1; transform: scale(1); letter-spacing: 0; filter: none; }
 }
 @keyframes dateShimmer {
-  0%, 100% { text-shadow: 0 0 18px rgba(228, 194, 122, 0.4), 0 1px 0 rgba(255, 248, 230, 0.35); }
-  50% { text-shadow: 0 0 32px rgba(240, 210, 140, 0.9), 0 0 8px rgba(255, 248, 220, 0.7), 0 1px 0 rgba(255, 248, 230, 0.55); }
+  0%, 100% { filter: drop-shadow(0 1px 0 rgba(255, 248, 230, 0.45)) drop-shadow(0 0 10px rgba(201, 162, 78, 0.4)); }
+  50% { filter: drop-shadow(0 1px 0 rgba(255, 248, 230, 0.7)) drop-shadow(0 0 18px rgba(240, 210, 140, 0.85)); }
 }
 @keyframes countGlow {
   0%, 100% { box-shadow: 0 0 0 rgba(228, 194, 122, 0); }
@@ -1648,18 +1653,20 @@ body.lang-hi .count-unit span {
 .event-date {
   margin: 0 auto;
   font-family: var(--caps);
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
-  padding-inline-end: 0.22em;
+  font-size: clamp(0.72rem, 2.8vw, 0.85rem);
+  letter-spacing: 0.14em;
+  padding-inline-end: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--maroon);
+  font-weight: 600;
   text-align: center;
 }
 body.lang-hi .event-date {
   font-family: var(--devanagari);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   letter-spacing: 0.02em;
   padding-inline-end: 0.02em;
+  font-weight: 600;
 }
 .event h3 {
   margin: 2px auto 0;
@@ -1672,7 +1679,8 @@ body.lang-hi .event-date {
 }
 body.lang-hi .event h3 { font-size: 1.8rem; }
 .event-time {
-  margin: 2px auto 6px;
+  margin: 4px auto 8px;
+  font-size: clamp(1.05rem, 3.6vw, 1.2rem);
   font-weight: 600;
   color: var(--maroon);
   text-align: center;

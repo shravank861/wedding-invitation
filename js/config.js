@@ -6,9 +6,9 @@
 
 window.INVITE = {
   meta: {
-    title: "Aarav & Ananya | Wedding Invitation",
+    title: "Shravan & Priti | Wedding Invitation",
     description:
-      "With the blessings of Shri Ganesh, the Sharma and Kapoor families humbly request your gracious presence at the sacred wedding of Aarav and Ananya — Sunday, 21 February 2027, Jaipur.",
+      "With the blessings of Shri Ganesh, the families of Shravan Kumar and Priti Kumari humbly request your gracious presence at their sacred wedding — Tuesday, 26 January 2027, Hotel Vrindavan, Godda, Jharkhand.",
     robots: "noindex, nofollow",
   },
 
@@ -28,56 +28,55 @@ window.INVITE = {
 
   /* Fallback when the link has no ?to=. The link you send is the guest's name. */
   guest: {
-    name: "Sharma family",
+    name: "Dear Guest",
   },
 
   couple: {
     /* "groom-first" (default) or "bride-first" — flips names on the cover,
        families block, calendar titles, and {couple} in the RSVP message. */
-    order: "groom-first",
+    order: "bride-first",
     groom: {
-      first: "Aarav",
-      last: "Sharma",
-      hindi: "आरव",
-      lastHindi: "शर्मा",
+      first: "Shravan",
+      last: "Kumar",
+      hindi: "श्रवण",
+      lastHindi: "कुमार",
     },
     bride: {
-      first: "Ananya",
-      last: "Kapoor",
-      hindi: "अनन्या",
-      lastHindi: "कपूर",
+      first: "Priti",
+      last: "Kumari",
+      hindi: "प्रीति",
+      lastHindi: "कुमारी",
     },
   },
 
-  /* Sample elders — replace with your parents' names.
-     Shown as: honorific + couple name, then "Son/Daughter of" + parents.
+  /* Elders — shown as: honorific + couple name, then "Son/Daughter of" + parents.
      honorific is the customary title: चि. (Chiranjeev) for the groom,
      सौ.कां. (Saubhagyakankshini) for the bride. Leave empty to hide. */
   families: {
     groom: {
       honorific: { en: "Chi.", hi: "चि." },
       role: { en: "Son of", hi: "सुपुत्र" },
-      parents: "Smt. Sunita Sharma & Shri Vikram Sharma",
-      parentsHindi: "श्रीमती सुनीता शर्मा एवं श्री विक्रम शर्मा",
-      home: { en: "Jaipur", hi: "जयपुर" },
+      parents: "Smt. Anita Devi & Shri Jawahar Lal Singh",
+      parentsHindi: "श्रीमती अनीता देवी एवं श्री जवाहर लाल सिंह",
+      home: { en: "Godda", hi: "गोड्डा" },
     },
     bride: {
       honorific: { en: "Sau. Ka.", hi: "सौ.कां." },
       role: { en: "Daughter of", hi: "सुपुत्री" },
-      parents: "Smt. Kavita Kapoor & Shri Rajeev Kapoor",
-      parentsHindi: "श्रीमती कविता कपूर एवं श्री राजीव कपूर",
-      home: { en: "Jaipur", hi: "जयपुर" },
+      parents: "Smt. Kiran & Shri Sachida Nand",
+      parentsHindi: "श्रीमती किरण एवं श्री सचिदानन्द",
+      home: { en: "Godda", hi: "गोड्डा" },
     },
   },
 
   wedding: {
-    /* Countdown aims at the pheras. */
-    iso: "2027-02-21T12:30:00+05:30",
-    endIso: "2027-02-21T16:30:00+05:30",
-    dateLine: { en: "Sunday, 21 February 2027", hi: "रविवार, 21 फ़रवरी 2027" },
+    /* Countdown aims at the pheras. Year is 2027 so the live counter stays ahead of today. */
+    iso: "2027-01-26T22:00:00+05:30",
+    endIso: "2027-01-27T01:00:00+05:30",
+    dateLine: { en: "Tuesday, 26 January 2027", hi: "मंगलवार, 26 जनवरी 2027" },
     muhurat: {
-      en: "Baraat 11:00 AM  ·  Pheras 12:30 PM",
-      hi: "बारात प्रातः 11:00  ·  फेरे दोपहर 12:30",
+      en: "Baraat 6:00 PM  ·  Pheras 10:00 PM",
+      hi: "बारात सायं 6:00  ·  फेरे रात्रि 10:00",
     },
   },
 
@@ -86,14 +85,18 @@ window.INVITE = {
      paste a Google Maps share link into mapUrl instead (it wins when set).
      timeZone drives the dates shown on event cards (IANA name, e.g. "America/New_York"). */
   venue: {
-    name: { en: "The Royal Lawns", hi: "द रॉयल लॉन्स" },
-    address: { en: "Palace Road, Jaipur, Rajasthan", hi: "पैलेस रोड, जयपुर, राजस्थान" },
+    name: { en: "Hotel Vrindavan", hi: "होटल वृंदावन" },
+    address: {
+      en: "Near Mission Chowk, Block Road, Godda, Jharkhand 814133",
+      hi: "मिशन चौक के पास, ब्लॉक रोड, गोड्डा, झारखंड 814133",
+    },
     note: {
       en: "The wedding feast and reception will follow the pheras at the same venue.",
       hi: "फेरों के उपरांत इसी स्थल पर प्रीतिभोज एवं स्वागत समारोह आयोजित है।",
     },
-    mapAddress: "The Royal Lawns, Palace Road, Jaipur, Rajasthan",
-    mapUrl: "",
+    mapAddress: "Hotel Vrindavan, Near Mission Chowk, Godda, Jharkhand 814133",
+    mapUrl:
+      "https://www.google.com/maps/place/Hotel+Vrindavan/@24.82949,87.20699,17z/data=!3m1!4b1!4m6!3m5!1s0x39f0f4df4b6dc819:0x820f81da1a4b547f!8m2!3d24.82949!4d87.20699",
     timeZone: "Asia/Kolkata",
   },
 
@@ -217,10 +220,10 @@ window.INVITE = {
     accept: { en: "We shall gladly attend", hi: "हम अवश्य पधारेंगे" },
     decline: { en: "Blessings from afar", hi: "दूर से शुभाशीष" },
     closing: { en: "Eagerly awaiting your presence", hi: "दर्शनाभिलाषी" },
-    hashtag: "#AaravWedsAnanya",
+    hashtag: "#ShravanWedsPriti",
     footerNote: {
-      en: "With humble regards — the Sharma & Kapoor families",
-      hi: "विनीत — शर्मा एवं कपूर परिवार",
+      en: "With humble regards — the families of Shravan & Priti",
+      hi: "विनीत — श्रवण एवं प्रीति के परिवार",
     },
     reopen: { en: "Return to the envelope", hi: "निमंत्रण-पत्र पर लौटें" },
   },
@@ -247,9 +250,9 @@ window.INVITE = {
       id: "ganesh",
       enabled: true,
       name: { en: "Ganesh Puja", hi: "गणेश पूजा" },
-      start: "2027-02-19T09:00:00+05:30",
-      end: "2027-02-19T10:00:00+05:30",
-      time: { en: "9:00 AM", hi: "प्रातः 9:00 बजे" },
+      start: "2027-01-23T10:00:00+05:30",
+      end: "2027-01-23T11:00:00+05:30",
+      time: { en: "10:00 AM", hi: "प्रातः 10:00 बजे" },
       note: {
         en: "We begin by seeking the blessings of Vighnaharta Shri Ganesh",
         hi: "विघ्नहर्ता श्री गणेश के आशीर्वाद से मंगल शुभारंभ",
@@ -259,26 +262,11 @@ window.INVITE = {
       accent: "#c47a3a",
     },
     {
-      id: "haldi",
-      enabled: true,
-      name: { en: "Haldi", hi: "हल्दी" },
-      start: "2027-02-19T11:00:00+05:30",
-      end: "2027-02-19T13:00:00+05:30",
-      time: { en: "11:00 AM onwards", hi: "प्रातः 11:00 बजे से" },
-      note: {
-        en: "The sacred turmeric ritual, blessing the couple with a radiant new beginning",
-        hi: "मंगल हल्दी की रस्म — नवजीवन के उज्ज्वल आरंभ का आशीर्वाद",
-      },
-      dress: { en: "Shades of yellow", hi: "पीत परिधान" },
-      art: "images/evt-haldi.webp",
-      accent: "#d4a017",
-    },
-    {
       id: "mehendi",
       enabled: true,
       name: { en: "Mehendi", hi: "मेहंदी" },
-      start: "2027-02-19T16:00:00+05:30",
-      end: "2027-02-19T19:00:00+05:30",
+      start: "2027-01-24T16:00:00+05:30",
+      end: "2027-01-24T19:00:00+05:30",
       time: { en: "4:00 PM onwards", hi: "सायं 4:00 बजे से" },
       note: {
         en: "Henna, folk songs and heartfelt blessings for the bride",
@@ -292,8 +280,8 @@ window.INVITE = {
       id: "sangeet",
       enabled: true,
       name: { en: "Sangeet", hi: "संगीत" },
-      start: "2027-02-20T19:00:00+05:30",
-      end: "2027-02-20T23:00:00+05:30",
+      start: "2027-01-24T19:00:00+05:30",
+      end: "2027-01-24T23:00:00+05:30",
       time: { en: "7:00 PM onwards", hi: "सायं 7:00 बजे से" },
       note: {
         en: "An evening of music, dance and togetherness, followed by dinner",
@@ -304,14 +292,29 @@ window.INVITE = {
       accent: "#8c4a6a",
     },
     {
+      id: "haldi",
+      enabled: true,
+      name: { en: "Haldi", hi: "हल्दी" },
+      start: "2027-01-25T11:00:00+05:30",
+      end: "2027-01-25T13:00:00+05:30",
+      time: { en: "11:00 AM onwards", hi: "प्रातः 11:00 बजे से" },
+      note: {
+        en: "The sacred turmeric ritual, blessing the couple with a radiant new beginning",
+        hi: "मंगल हल्दी की रस्म — नवजीवन के उज्ज्वल आरंभ का आशीर्वाद",
+      },
+      dress: { en: "Shades of yellow", hi: "पीत परिधान" },
+      art: "images/evt-haldi.webp",
+      accent: "#d4a017",
+    },
+    {
       id: "wedding",
       enabled: true,
       name: { en: "Shubh Vivah", hi: "शुभ विवाह" },
-      start: "2027-02-21T11:00:00+05:30",
-      end: "2027-02-21T16:30:00+05:30",
+      start: "2027-01-26T18:00:00+05:30",
+      end: "2027-01-27T01:00:00+05:30",
       time: {
-        en: "Baraat 11:00 AM  ·  Pheras 12:30 PM",
-        hi: "बारात प्रातः 11:00  ·  फेरे दोपहर 12:30",
+        en: "Baraat 6:00 PM  ·  Pheras 10:00 PM",
+        hi: "बारात सायं 6:00  ·  फेरे रात्रि 10:00",
       },
       note: {
         en: "Pheras before the sacred fire, followed by the wedding feast and reception",
@@ -324,7 +327,7 @@ window.INVITE = {
   ],
 
   rsvp: {
-    whatsapp: "",
+    whatsapp: "917222949706",
     thankYou: {
       en: "Thank you — your reply has reached us. We eagerly await the honour of welcoming you.",
       hi: "धन्यवाद — आपका उत्तर हमें प्राप्त हुआ। आपके स्वागत की हमें उत्सुकता से प्रतीक्षा है।",
