@@ -1020,6 +1020,7 @@ body.lang-hi .tap-hint { letter-spacing: 0.04em; padding-inline-end: 0; font-siz
   line-height: 0.95;
   color: var(--maroon);
   text-align: center;
+  word-spacing: 0.22em;
 }
 .family h3 {
   display: flex;
@@ -1035,6 +1036,7 @@ body.lang-hi .tap-hint { letter-spacing: 0.04em; padding-inline-end: 0; font-siz
   color: inherit;
   line-height: inherit;
   text-align: center;
+  word-spacing: 0.22em;
 }
 .names em, .with {
   display: block;

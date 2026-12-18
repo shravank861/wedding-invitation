@@ -6,9 +6,9 @@
 
 window.INVITE = {
   meta: {
-    title: "Shravan & Priti | Wedding Invitation",
+    title: "Shravan & Dr. Priti | Wedding Invitation",
     description:
-      "With the blessings of Shri Ganesh, the families of Shravan Kumar and Priti Kumari humbly request your gracious presence at their sacred wedding — Tuesday, 26 January 2027, Hotel Vrindavan, Godda, Jharkhand.",
+      "With the blessings of Shri Ganesh, the families of Shravan Kumar and Dr. Priti Kumari humbly request your gracious presence at their sacred wedding — Tuesday, 26 January 2027, Hotel Vrindavan, Godda, Jharkhand.",
     robots: "noindex, nofollow",
   },
 
@@ -42,9 +42,10 @@ window.INVITE = {
       lastHindi: "कुमार",
     },
     bride: {
-      first: "Priti",
+      /* En-space between title and name so script fonts don’t glue them */
+      first: "Dr.\u2002Priti",
       last: "Kumari",
-      hindi: "प्रीति",
+      hindi: "डॉ.\u2002प्रीति",
       lastHindi: "कुमारी",
     },
   },
@@ -63,8 +64,8 @@ window.INVITE = {
     bride: {
       honorific: { en: "Sau. Ka.", hi: "सौ.कां." },
       role: { en: "Daughter of", hi: "सुपुत्री" },
-      parents: "Smt. Kiran & Shri Sachida Nand",
-      parentsHindi: "श्रीमती किरण एवं श्री सचिदानन्द",
+      parents: "Smt. Kiran & Shri Kamar Sachida Nand",
+      parentsHindi: "श्रीमती किरण एवं श्री कमर सचिदानन्द",
       home: { en: "Godda", hi: "गोड्डा" },
     },
   },
@@ -81,9 +82,8 @@ window.INVITE = {
   },
 
   /* Main venue. name, address and note can be plain text or { en, hi }.
-     "Open in Maps" opens mapAddress in Google Maps. To pin an exact spot,
-     paste a Google Maps share link into mapUrl instead (it wins when set).
-     timeZone drives the dates shown on event cards (IANA name, e.g. "America/New_York"). */
+     "Find the way" opens mapUrl (directions) when set; otherwise builds
+     directions to mapAddress. timeZone drives event card dates (IANA). */
   venue: {
     name: { en: "Hotel Vrindavan", hi: "होटल वृंदावन" },
     address: {
@@ -96,7 +96,7 @@ window.INVITE = {
     },
     mapAddress: "Hotel Vrindavan, Near Mission Chowk, Godda, Jharkhand 814133",
     mapUrl:
-      "https://www.google.com/maps/place/Hotel+Vrindavan/@24.82949,87.20699,17z/data=!3m1!4b1!4m6!3m5!1s0x39f0f4df4b6dc819:0x820f81da1a4b547f!8m2!3d24.82949!4d87.20699",
+      "https://www.google.com/maps/dir/?api=1&destination=24.82949,87.20699&travelmode=driving",
     timeZone: "Asia/Kolkata",
   },
 
@@ -221,10 +221,10 @@ window.INVITE = {
     accept: { en: "Joyfully attending", hi: "हम अवश्य पधारेंगे" },
     decline: { en: "Sending blessings", hi: "आशीर्वाद भेजते हैं" },
     closing: { en: "We look forward to seeing you", hi: "आपसे मिलने की प्रतीक्षा है" },
-    hashtag: "#PritiWedsShravan",
+    hashtag: "#DrPritiWedsShravan",
     footerNote: {
-      en: "With love — families of Shravan & Priti",
-      hi: "सप्रेम — श्रवण एवं प्रीति के परिवार",
+      en: "With love — families of Shravan & Dr. Priti",
+      hi: "सप्रेम — श्रवण एवं डॉ. प्रीति के परिवार",
     },
     reopen: { en: "Back to the envelope", hi: "लिफाफे पर लौटें" },
   },

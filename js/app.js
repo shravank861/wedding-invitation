@@ -133,7 +133,7 @@
   }
 
   function mapsLink(query) {
-    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(query) + "&travelmode=driving";
   }
 
   function icsStamp(iso) {
