@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RSVP form registration</title>
+</head>
+<body>
+  <!-- Netlify parses this static form at deploy so submissions to / work. -->
+  <form name="rsvp" method="POST" netlify data-netlify="true" data-netlify-honeypot="bot-field" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="rsvp">
+    <input name="bot-field">
+    <input name="attending">
+    <input name="name">
+    <textarea name="message"></textarea>
+  </form>
+</body>
+</html>

@@ -790,36 +790,93 @@
     return `https://wa.me/${number}?text=${encodeURIComponent(messageBody())}`;
   }
 
+  function showRsvpThanks(note) {
+    const form = $("#rsvpForm");
+    if (form) form.hidden = true;
+    $("#rsvpThanks").hidden = false;
+    $("#thanksText").textContent = state.attending === "yes" ? t(cfg.rsvp.thankYou) : t(cfg.rsvp.declined);
+    $("#thanksNote").textContent = note || "";
+  }
+
+  function googleFormConfig() {
+    const gf = cfg.rsvp && cfg.rsvp.googleForm;
+    if (!gf || !gf.action || !/^https:\/\/docs\.google\.com\/forms\//.test(gf.action)) return null;
+    const entries = gf.entries || {};
+    if (!entries.name || !entries.attending) return null;
+    return gf;
+  }
+
+  async function submitToGoogleForm() {
+    const gf = googleFormConfig();
+    if (!gf) return false;
+    const params = new URLSearchParams();
+    params.set(gf.entries.name, $("#guestName").value.trim());
+    params.set(gf.entries.attending, $("#attendingField").value || state.attending);
+    if (gf.entries.message) params.set(gf.entries.message, $("#guestNote").value.trim());
+    /* no-cors: Google accepts the POST; response is opaque so we treat send as success. */
+    await fetch(gf.action, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
+    });
+    return true;
+  }
+
+  async function submitToNetlify(form) {
+    const params = new URLSearchParams(new FormData(form));
+    try {
+      const response = await fetch(form.getAttribute("action") || "/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
+      });
+      return response.ok || (response.status >= 300 && response.status < 400);
+    } catch (err) {
+      return false;
+    }
+  }
+
   async function submitForm(event) {
     event.preventDefault();
     const error = $("#formError");
+    error.textContent = "";
     if (!state.attending) {
       error.textContent = t(cfg.form.needChoice);
       return;
     }
     if (!$("#guestName").value.trim()) return;
+
     const form = event.currentTarget;
-    const body = new URLSearchParams(new FormData(form));
-    let delivered = false;
-    try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body,
-      });
-      delivered = response.ok;
-    } catch (err) {
-      delivered = false;
+
+    if (googleFormConfig()) {
+      try {
+        await submitToGoogleForm();
+        showRsvpThanks("");
+        return;
+      } catch (err) {
+        /* fall through to Netlify / WhatsApp */
+      }
     }
-    const onNetlify = /\.netlify\.app$/.test(location.hostname) || location.hostname.endsWith(".netlify.app");
-    if (!delivered && onNetlify) {
+
+    if (await submitToNetlify(form)) {
+      showRsvpThanks("");
+      return;
+    }
+
+    const wa = whatsappUrl();
+    if (wa) {
+      showRsvpThanks(t(cfg.form.whatsappFallback || ""));
+      window.open(wa, "_blank", "noopener");
+      return;
+    }
+
+    const onNetlify = /(^|\.)netlify\.app$/.test(location.hostname);
+    if (onNetlify) {
       error.textContent = t(cfg.form.error);
       return;
     }
-    form.hidden = true;
-    $("#rsvpThanks").hidden = false;
-    $("#thanksText").textContent = state.attending === "yes" ? t(cfg.rsvp.thankYou) : t(cfg.rsvp.declined);
-    $("#thanksNote").textContent = "";
+    showRsvpThanks("");
   }
 
   function burstCelebration() {

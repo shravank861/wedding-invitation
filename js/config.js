@@ -328,6 +328,26 @@ window.INVITE = {
 
   rsvp: {
     whatsapp: "917222949706",
+    /*
+      Google Form collector (preferred). Create a Form with 3 questions:
+        1) Name (short answer)
+        2) Attending (short answer)
+        3) Message / blessings (paragraph)
+      Then: ⋮ → Get pre-filled link → fill sample answers → Get link.
+      From that URL, copy:
+        • action: change /viewform to /formResponse
+          e.g. https://docs.google.com/forms/d/e/1FAIpQL…/formResponse
+        • entries: the entry.XXXXXXXX ids from the query string
+      Leave action empty to skip Google Forms (falls back to Netlify / WhatsApp).
+    */
+    googleForm: {
+      action: "",
+      entries: {
+        name: "entry.000000000",
+        attending: "entry.000000001",
+        message: "entry.000000002",
+      },
+    },
     thankYou: {
       en: "Thank you — we look forward to welcoming you.",
       hi: "धन्यवाद — आपका स्वागत करने की प्रतीक्षा है।",
@@ -352,13 +372,17 @@ window.INVITE = {
     submitYes: { en: "Confirm with joy", hi: "सहर्ष स्वीकार" },
     submitNo: { en: "Send our blessings", hi: "शुभाशीष भेजें" },
     whatsapp: { en: "Reply on WhatsApp", hi: "व्हाट्सऐप पर उत्तर दें" },
+    whatsappFallback: {
+      en: "Opening WhatsApp so your reply reaches us.",
+      hi: "आपका उत्तर पहुँचाने के लिए व्हाट्सऐप खोल रहे हैं।",
+    },
     needChoice: {
       en: "Kindly let us know whether you will be able to attend.",
       hi: "कृपया बताएँ कि आप पधार सकेंगे या नहीं।",
     },
     error: {
-      en: "Your reply could not be sent. Kindly try once more.",
-      hi: "उत्तर नहीं भेजा जा सका। कृपया पुनः प्रयास करें।",
+      en: "Your reply could not be sent. Kindly use WhatsApp below, or try once more.",
+      hi: "उत्तर नहीं भेजा जा सका। कृपया नीचे व्हाट्सऐप से भेजें, या पुनः प्रयास करें।",
     },
   },
 };
