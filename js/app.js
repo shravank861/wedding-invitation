@@ -408,16 +408,24 @@
     }
     card.classList.add("is-breaking");
     ringBell();
+    /* Start shehnai here — same gesture as opening, so browsers allow playback. */
+    startMusic();
+    const musicBtn = $("#musicBtn");
+    if (musicBtn) musicBtn.setAttribute("aria-pressed", "true");
     const steps = reduce
       ? [["is-open", 0], ["is-out", 0], ["is-read", 0]]
-      : [["is-open", 450], ["is-out", 1350], ["is-read", 2700]];
-    if (!reduce) window.setTimeout(burstCelebration, 180);
+      : [["is-open", 380], ["is-out", 1200], ["is-read", 2500]];
+    if (!reduce) {
+      window.setTimeout(burstCelebration, 160);
+      window.setTimeout(() => celebrateLetter(), 3180);
+      window.setTimeout(() => ringBell(), 3350);
+    }
     steps.forEach(([name, delay]) => window.setTimeout(() => card.classList.add(name), delay));
-    window.setTimeout(unsealPage, reduce ? 80 : 3200);
+    window.setTimeout(unsealPage, reduce ? 80 : 3600);
     const heading = document.querySelector(".letter h1");
     if (heading) {
       heading.tabIndex = -1;
-      window.setTimeout(() => heading.focus({ preventScroll: true }), reduce ? 0 : 3600);
+      window.setTimeout(() => heading.focus({ preventScroll: true }), reduce ? 0 : 4000);
     }
   }
 
@@ -695,37 +703,54 @@
   }
 
   function startMusic() {
-    state.audio.on = true;
     if (cfg.audio && cfg.audio.src) {
-      if (!state.audio.el) {
-        const el = new Audio(cfg.audio.src);
+      const src = new URL(cfg.audio.src, location.href).href;
+      if (!state.audio.el || state.audio.el.src !== src) {
+        if (state.audio.el) {
+          state.audio.el.pause();
+          state.audio.el = null;
+        }
+        const el = new Audio(src);
         el.loop = true;
+        el.preload = "auto";
         el.volume = cfg.audio.volume == null ? 0.45 : cfg.audio.volume;
         el.addEventListener("error", () => {
           state.audio.el = null;
           startDrone();
-          $("#musicBtn").setAttribute("aria-pressed", "true");
+          const btn = $("#musicBtn");
+          if (btn) btn.setAttribute("aria-pressed", "true");
         });
         state.audio.el = el;
       }
-      state.audio.el.play().then(() => {
+      return state.audio.el.play().then(() => {
         state.audio.on = true;
-      }).catch(() => startDrone());
-      return;
+        const btn = $("#musicBtn");
+        if (btn) btn.setAttribute("aria-pressed", "true");
+      }).catch(() => {
+        startDrone();
+        const btn = $("#musicBtn");
+        if (btn) btn.setAttribute("aria-pressed", state.audio.on ? "true" : "false");
+      });
     }
     startDrone();
+    const btn = $("#musicBtn");
+    if (btn) btn.setAttribute("aria-pressed", "true");
   }
 
   function stopMusic() {
-    if (state.audio.el) state.audio.el.pause();
+    if (state.audio.el) {
+      state.audio.el.pause();
+      try { state.audio.el.currentTime = 0; } catch (err) { /* ignore */ }
+    }
     stopDrone();
     state.audio.on = false;
+    const btn = $("#musicBtn");
+    if (btn) btn.setAttribute("aria-pressed", "false");
   }
 
   function toggleMusic() {
     if (state.audio.on) stopMusic();
     else startMusic();
-    $("#musicBtn").setAttribute("aria-pressed", state.audio.on ? "true" : "false");
   }
 
   function paintSubmit() {
@@ -799,22 +824,73 @@
     const seal = document.getElementById("sealBtn");
     if (!seal) return;
     const rect = seal.getBoundingClientRect();
+    burstFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+  }
+
+  function celebrateLetter() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const letter = document.getElementById("letter");
+    if (!letter) return;
+    const rect = letter.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    for (let i = 0; i < 26; i += 1) {
+    const cy = rect.top + rect.height * 0.38;
+    burstFromPoint(cx, cy, 18);
+    launchFirework(cx - rect.width * 0.28, rect.bottom - 20, -150 - Math.random() * 40);
+    window.setTimeout(() => launchFirework(cx + rect.width * 0.26, rect.bottom - 12, -170 - Math.random() * 50), 180);
+    window.setTimeout(() => launchFirework(cx, rect.bottom - 8, -200 - Math.random() * 30, 22), 360);
+  }
+
+  function launchFirework(x, y, rise, sparks = 16) {
+    const rocket = document.createElement("i");
+    rocket.className = "fw-rocket";
+    rocket.style.left = `${x}px`;
+    rocket.style.top = `${y}px`;
+    rocket.style.setProperty("--tx", `${(Math.random() - 0.5) * 36}px`);
+    rocket.style.setProperty("--ty", `${rise}px`);
+    document.body.appendChild(rocket);
+    window.setTimeout(() => rocket.remove(), 900);
+
+    const boomX = x + (Math.random() - 0.5) * 36;
+    const boomY = y + rise;
+    window.setTimeout(() => {
+      const hues = ["fw-gold", "fw-rose", "fw-maroon"];
+      for (let i = 0; i < sparks; i += 1) {
+        const bit = document.createElement("i");
+        bit.className = `fw-spark ${hues[i % hues.length]}`;
+        const angle = (Math.PI * 2 * i) / sparks + (Math.random() - 0.5) * 0.25;
+        const dist = 28 + Math.random() * 72;
+        bit.style.left = `${boomX}px`;
+        bit.style.top = `${boomY}px`;
+        bit.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        bit.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+        bit.style.width = `${4 + Math.random() * 4}px`;
+        bit.style.height = bit.style.width;
+        bit.style.animationDelay = `${Math.random() * 0.08}s`;
+        document.body.appendChild(bit);
+        window.setTimeout(() => bit.remove(), 1200);
+      }
+    }, 780);
+  }
+
+  function burstFromPoint(cx, cy, count) {
+    for (let i = 0; i < count; i += 1) {
       const spark = i % 5 === 0;
       const marigold = !spark && i % 3 === 0;
       const bit = document.createElement("i");
       bit.className = spark ? "burst-spark" : marigold ? "petal petal--marigold is-burst" : "petal is-burst";
       bit.style.left = `${cx}px`;
       bit.style.top = `${cy}px`;
-      const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.5;
-      const dist = 55 + Math.random() * 110;
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const dist = 50 + Math.random() * 130;
       bit.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-      bit.style.setProperty("--ty", `${Math.sin(angle) * dist - 35}px`);
+      bit.style.setProperty("--ty", `${Math.sin(angle) * dist - 40}px`);
+      if (spark) {
+        bit.style.width = `${6 + Math.random() * 5}px`;
+        bit.style.height = bit.style.width;
+      }
       document.body.appendChild(bit);
       requestAnimationFrame(() => bit.classList.add("is-burst"));
-      window.setTimeout(() => bit.remove(), 1300);
+      window.setTimeout(() => bit.remove(), 1400);
     }
   }
 

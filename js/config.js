@@ -100,10 +100,11 @@ window.INVITE = {
     timeZone: "Asia/Kolkata",
   },
 
-  /* Drop an mp3 in /audio and set the path. Empty uses a soft tanpura drone. */
+  /* Drop an mp3 in /audio and set the path. Empty uses a soft tanpura drone.
+     Current: soft Hindu wedding shehnai (CC0) — freesound.org/people/bobv2/sounds/395024 */
   audio: {
-    src: "",
-    volume: 0.45,
+    src: "audio/shehnai-wedding.mp3",
+    volume: 0.3,
   },
 
   sections: {
@@ -162,7 +163,7 @@ window.INVITE = {
       en: "With the divine grace of Shri Ganesh and the blessings of our elders",
       hi: "श्री गणेश जी की असीम कृपा एवं पूज्य बुजुर्गों के आशीर्वाद से",
     },
-    enter: { en: "Kindly step inside", hi: "कृपया पधारें" },
+    enter: { en: "Come celebrate with us", hi: "आइए, उत्सव में शामिल हों" },
     letterTease: {
       en: "Together with our families, we humbly seek your presence and blessings",
       hi: "परिवारजनों सहित, आपकी उपस्थिति एवं आशीर्वाद की विनम्र प्रार्थना",

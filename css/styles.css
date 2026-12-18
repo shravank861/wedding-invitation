@@ -171,6 +171,44 @@ body:not(.lang-hi) .envelope-names span { transform: translateX(-0.1em); }
   opacity: 0;
 }
 .burst-spark.is-burst { animation: burstFly 0.85s ease-out forwards; }
+.fw-rocket {
+  position: fixed;
+  z-index: 22;
+  width: 3px;
+  height: 14px;
+  margin: -7px 0 0 -1.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff8e8, #e4c27a 55%, #c45b7a);
+  box-shadow: 0 0 10px rgba(228, 194, 122, 0.9);
+  pointer-events: none;
+  opacity: 0;
+  animation: fwRise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.fw-spark {
+  position: fixed;
+  z-index: 22;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 30% 30%, #fffaf0, var(--fw, #e4c27a) 70%, transparent);
+  box-shadow: 0 0 8px var(--fw, #e4c27a);
+  animation: fwBurst 1.05s ease-out forwards;
+}
+.fw-spark.fw-gold { --fw: #f0d7a4; }
+.fw-spark.fw-rose { --fw: #f3b7c8; }
+.fw-spark.fw-maroon { --fw: #c45b7a; }
+@keyframes fwRise {
+  0% { opacity: 0; transform: translate(0, 40px) scaleY(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0.15; transform: translate(var(--tx, 0), var(--ty, -160px)) scaleY(1.1); }
+}
+@keyframes fwBurst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.15); }
+}
 @keyframes fall {
   to { transform: translate3d(30px, 115vh, 0) rotate(240deg); }
 }
@@ -301,10 +339,10 @@ body.lang-hi .scroll-cue {
   perspective: 1100px;
   perspective-origin: 50% 0%;
   transform-origin: 50% 100%;
-  transition: transform 1.1s cubic-bezier(0.65, 0, 0.25, 1);
+  transition: transform 1.45s cubic-bezier(0.33, 0.08, 0.2, 1);
 }
-.envelope.is-open { transform: translateY(5%) scale(0.8); }
-.envelope.is-read { transform: none; }
+.envelope.is-open { transform: translateY(4%) scale(0.9); }
+.envelope.is-read { transform: translateY(0) scale(1); }
 
 .env-back,
 .pocket,
@@ -328,31 +366,60 @@ body.lang-hi .scroll-cue {
   z-index: 2;
   inset: 4% 6%;
   container-type: size;
-  border-radius: 4px;
+  border-radius: 18px;
+  border: 1px solid rgba(228, 194, 122, 0.55);
   background:
-    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.9), transparent 55%),
-    linear-gradient(180deg, #fffdf8 0%, #fdf4ea 70%, #f7e6dc 100%);
-  box-shadow: 0 6px 14px rgba(40, 0, 12, 0.25);
-  transform: translateY(0);
+    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.55), transparent 48%),
+    linear-gradient(165deg, rgba(255, 248, 246, 0.96), rgba(255, 242, 238, 0.94) 55%, rgba(255, 246, 244, 0.95));
+  box-shadow:
+    0 6px 14px rgba(40, 0, 12, 0.22),
+    inset 0 1px 0 rgba(255, 248, 244, 0.55);
+  transform: translateY(0) scale(1);
   transition:
-    transform 1.15s cubic-bezier(0.33, 0, 0.2, 1),
-    box-shadow 0.8s ease;
+    transform 1.5s cubic-bezier(0.33, 0.08, 0.2, 1),
+    box-shadow 1s ease,
+    border-radius 0.9s ease,
+    background 0.9s ease,
+    border-color 0.9s ease;
 }
 .letter::before {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(169, 120, 60, 0.7);
-  outline: 1px solid rgba(169, 120, 60, 0.35);
+  border: 1px solid rgba(196, 91, 122, 0.28);
+  outline: 1px solid rgba(228, 194, 122, 0.35);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 12px;
   pointer-events: none;
+  transition: border-radius 0.9s ease, border-color 0.9s ease, outline-color 0.9s ease;
 }
-.envelope.is-out .letter { transform: translateY(-46%); }
+.envelope.is-out .letter { transform: translateY(-42%) scale(1.02); }
+.envelope.is-out.is-read .letter,
 .envelope.is-read .letter {
   z-index: 6;
   transform: translateY(0) scale(1.06);
-  box-shadow: 0 30px 60px rgba(30, 0, 10, 0.45);
+  border-radius: 22px;
+  border-color: rgba(228, 194, 122, 0.55);
+  background:
+    linear-gradient(165deg, rgba(255, 248, 246, 0.96), rgba(255, 242, 238, 0.92) 55%, rgba(255, 246, 244, 0.94));
+  box-shadow:
+    0 18px 40px rgba(40, 0, 16, 0.34),
+    inset 0 1px 0 rgba(255, 248, 244, 0.55);
+  animation: letterSettle 1.55s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+.envelope.is-read .letter::before {
+  border-radius: 16px;
+  animation: letterFrameGlow 2.8s ease-in-out 0.6s infinite;
+}
+@keyframes letterSettle {
+  0% { transform: translateY(-42%) scale(1.02); }
+  55% { transform: translateY(-3%) scale(1.05); }
+  78% { transform: translateY(1.5%) scale(1.07); }
+  100% { transform: translateY(0) scale(1.06); }
+}
+@keyframes letterFrameGlow {
+  0%, 100% { border-color: rgba(196, 91, 122, 0.22); outline-color: rgba(228, 194, 122, 0.28); }
+  50% { border-color: rgba(196, 91, 122, 0.4); outline-color: rgba(228, 194, 122, 0.55); }
 }
 .letter-inner {
   position: absolute;
@@ -366,6 +433,80 @@ body.lang-hi .scroll-cue {
   text-align: center;
   overflow: hidden;
 }
+.envelope:not(.is-read) .letter-inner > * {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.envelope.is-read .letter-mantra {
+  animation: letterRise 0.85s ease 0.35s both;
+}
+.envelope.is-read .letter-god {
+  animation:
+    letterGodIn 1.05s cubic-bezier(0.22, 0.7, 0.2, 1) 0.48s both,
+    letterGodFloat 4.2s ease-in-out 1.6s infinite;
+}
+.envelope.is-read .letter-blessing {
+  animation: letterRise 0.85s ease 0.65s both, letterBlessPulse 2.6s ease 1.6s infinite;
+}
+.envelope.is-read .letter .names {
+  animation: letterNamesIn 1.05s cubic-bezier(0.22, 0.7, 0.2, 1) 0.78s both;
+}
+.envelope.is-read .letter .names span {
+  animation: letterNameGlow 3s ease 1.9s infinite;
+}
+.envelope.is-read .letter .names em {
+  animation: letterRise 0.8s ease 0.92s both;
+}
+.envelope.is-read .letter-tease {
+  animation: letterRise 0.85s ease 1.05s both;
+}
+.envelope.is-read .letter .gold-btn {
+  animation: letterBtnIn 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) 1.2s both, letterBtnPulse 2.4s ease 2.2s infinite;
+}
+@keyframes letterRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes letterGodIn {
+  0% { opacity: 0; transform: translateY(22px) scale(0.86); filter: drop-shadow(0 0 0 rgba(228, 194, 122, 0)); }
+  100% { opacity: 1; transform: none; filter: drop-shadow(0 8px 14px rgba(110, 18, 48, 0.22)); }
+}
+@keyframes letterGodFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes letterBlessPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.88; transform: scale(1.03); }
+}
+@keyframes letterNamesIn {
+  0% { opacity: 0; transform: translateY(20px) scale(0.92); filter: blur(3px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes letterNameGlow {
+  0%, 100% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 18px rgba(228, 194, 122, 0.45); }
+}
+@keyframes letterBtnIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.9); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes letterBtnPulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 250, 242, 0.9),
+      inset 0 0 0 3px rgba(228, 194, 122, 0.4),
+      0 8px 18px rgba(74, 12, 34, 0.14);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 2px #fffaf3,
+      inset 0 0 0 3px rgba(228, 194, 122, 0.8),
+      0 12px 24px rgba(74, 12, 34, 0.2),
+      0 0 0 5px rgba(228, 194, 122, 0.18);
+  }
+}
 .letter-mantra {
   display: flex;
   align-items: center;
@@ -376,6 +517,13 @@ body.lang-hi .scroll-cue {
   font-size: clamp(0.78rem, 4cqw, 0.95rem);
   color: var(--maroon);
   text-align: center;
+}
+.envelope.is-read .letter-mantra .sym {
+  animation: letterSymSpin 6s linear 0.8s infinite;
+}
+@keyframes letterSymSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 .letter-god {
   height: min(22cqh, 28%);
@@ -418,14 +566,61 @@ body.lang-hi .scroll-cue {
   text-align: center;
 }
 .letter .gold-btn {
-  margin-top: 1.2cqh;
-  padding: 10px 18px;
-  padding-inline-end: calc(18px + 0.12em);
-  font-size: clamp(0.55rem, 2.6cqw, 0.68rem);
-  letter-spacing: 0.12em;
+  margin-top: 1.6cqh;
+  min-height: 0;
+  padding: 11px 22px;
+  gap: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 78, 0.75);
+  font-family: var(--script);
+  font-size: clamp(1.05rem, 5cqw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  padding-inline-end: 22px;
+  text-transform: none;
   white-space: nowrap;
+  color: var(--maroon);
+  text-shadow: none;
+  background:
+    radial-gradient(120% 140% at 50% -30%, rgba(255, 255, 255, 0.85), transparent 55%),
+    linear-gradient(180deg, #fff8ef 0%, #f7e6c8 48%, #efd4a8 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 250, 242, 0.9),
+    inset 0 0 0 3px rgba(228, 194, 122, 0.45),
+    0 8px 18px rgba(74, 12, 34, 0.16);
 }
-.letter .gold-btn::after { animation: btnShine 3.2s ease-in-out infinite; }
+.letter .gold-btn::before,
+.letter .gold-btn::after {
+  content: "❀";
+  font-size: 0.72em;
+  color: var(--gold-deep);
+  letter-spacing: 0;
+  position: static;
+  inset: auto;
+  z-index: auto;
+  background: none;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+body.lang-hi .letter .gold-btn {
+  font-family: var(--devanagari);
+  font-size: clamp(0.95rem, 4.5cqw, 1.15rem);
+  letter-spacing: 0;
+  padding-inline-end: 22px;
+}
+.letter .gold-btn:hover {
+  color: #4a0c22;
+  background:
+    radial-gradient(120% 140% at 50% -30%, rgba(255, 255, 255, 0.95), transparent 55%),
+    linear-gradient(180deg, #fffaf2 0%, #fce9c8 48%, #f3d7a4 100%);
+  box-shadow:
+    inset 0 0 0 2px #fffaf3,
+    inset 0 0 0 3px rgba(228, 194, 122, 0.75),
+    0 12px 24px rgba(74, 12, 34, 0.2),
+    0 0 0 4px rgba(228, 194, 122, 0.16);
+  transform: translateY(-2px);
+}
 @keyframes btnShine {
   0%, 55% { transform: translateX(-120%); }
   100% { transform: translateX(120%); }
@@ -436,7 +631,7 @@ body.lang-hi .scroll-cue {
 .pocket {
   z-index: 3;
   filter: drop-shadow(0 -3px 4px rgba(20, 0, 6, 0.42));
-  transition: opacity 0.7s ease, transform 1s cubic-bezier(0.55, 0, 0.3, 1);
+  transition: opacity 1.1s ease 0.15s, transform 1.25s cubic-bezier(0.33, 0.08, 0.2, 1);
 }
 .pocket-paper,
 .flap-paper,
@@ -536,8 +731,8 @@ body.lang-hi .scroll-cue {
   text-align: center;
   transform: none !important;
 }
-.envelope.is-read .pocket { opacity: 0; transform: translateY(16%); pointer-events: none; }
-.envelope.is-read .env-back { opacity: 0; }
+.envelope.is-read .pocket { opacity: 0; transform: translateY(12%); pointer-events: none; }
+.envelope.is-read .env-back { opacity: 0; transition: opacity 1s ease 0.2s; }
 
 .flap {
   z-index: 4;
@@ -546,13 +741,13 @@ body.lang-hi .scroll-cue {
   transform: rotateX(0deg);
   cursor: pointer;
   transition:
-    transform 1s cubic-bezier(0.55, 0.05, 0.25, 1),
-    z-index 0s linear 0.5s,
-    opacity 0.6s ease;
+    transform 1.2s cubic-bezier(0.4, 0.05, 0.2, 1),
+    z-index 0s linear 0.55s,
+    opacity 0.9s ease 0.25s;
 }
 .envelope.is-open .flap {
   z-index: 1;
-  transform: rotateX(180deg);
+  transform: rotateX(178deg);
   pointer-events: none;
 }
 .envelope.is-read .flap { opacity: 0; }
@@ -2158,14 +2353,22 @@ textarea { min-height: 88px; resize: vertical; }
   .event-node i { transform: scale(1); }
   .toran, .event.is-in .event-art, .event.is-in .event-node i, .event.is-in .event-arch::after,
   .havan.is-in, .shrine-ring, .scroll-cue i { animation: none; }
-  .finger, .petal, .burst-spark, .scratch-cue path, .scratch-gleam, .scratch, .heart-halo,
+  .finger, .petal, .burst-spark, .fw-rocket, .fw-spark, .scratch-cue path, .scratch-gleam, .scratch, .heart-halo,
   .scratch-finger, .scratch-hint, .scratch-caption, .scratch.is-clear, .scratch.is-clear::after,
   .scratch.is-clear::before, .scratch.is-clear .heart-outline,
   .scratch.is-clear .revealed, .revealed.is-shown, .save-tag, .revealed .date-line,
   .revealed .muhurat, .revealed .countline, .count-unit, .count-unit strong.is-tick,
   .diya-aura, .flame-core, .flame-outer, .diya.just-lit, .seal, .seal-glow, .seal-tassel,
   .envelope-stage, .tap-hint, .letter .gold-btn::after,
+  .envelope.is-read .letter, .envelope.is-read .letter::before,
+  .envelope.is-read .letter-mantra, .envelope.is-read .letter-god,
+  .envelope.is-read .letter-blessing, .envelope.is-read .letter .names,
+  .envelope.is-read .letter .names span, .envelope.is-read .letter .names em,
+  .envelope.is-read .letter-tease, .envelope.is-read .letter .gold-btn,
+  .envelope.is-read .letter-mantra .sym,
   html.js:not(.is-sealed) #main { animation: none; }
+  .envelope:not(.is-read) .letter-inner > *,
+  .envelope.is-read .letter-inner > * { opacity: 1; transform: none; filter: none; }
   .scratch.is-clear .revealed, .revealed.is-shown,
   .save-tag, .revealed .date-line, .revealed .muhurat, .revealed .countline { opacity: 1; transform: none; }
   .diya[aria-pressed="true"] .diya-aura,
