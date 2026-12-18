@@ -42,10 +42,9 @@ window.INVITE = {
       lastHindi: "कुमार",
     },
     bride: {
-      /* En-space between title and name so script fonts don’t glue them */
-      first: "Dr.\u2002Priti",
+      first: "Dr. Priti",
       last: "Kumari",
-      hindi: "डॉ.\u2002प्रीति",
+      hindi: "डॉ. प्रीति",
       lastHindi: "कुमारी",
     },
   },
