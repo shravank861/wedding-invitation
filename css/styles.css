@@ -57,6 +57,10 @@ body {
   font-family: var(--serif);
   font-size: 1.125rem;
   line-height: 1.45;
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
   background:
     radial-gradient(circle at 50% 0%, rgba(243, 183, 200, 0.42), transparent 42%),
     radial-gradient(circle at 12% 88%, rgba(196, 91, 122, 0.35), transparent 46%),
@@ -626,10 +630,70 @@ body.lang-hi .scroll-cue {
   position: relative;
   overflow: hidden;
 }
+/* Glyph lines: wrap only at intentional breaks, never hyphenate or split words. */
+.glyph-line,
+.sloka-line,
+.letter .names [data-person],
+.person-name,
+.event h3,
+#venueSection h2,
+.venue-name,
+#venueAddress,
+#families .scratch-block .lede {
+  max-width: 100%;
+  white-space: pre-wrap;
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  line-break: strict;
+}
+body.lang-hi .glyph-line,
+body.lang-hi .sloka-line,
+body.lang-hi .letter .names [data-person],
+body.lang-hi .person-name,
+body.lang-hi .event h3,
+body.lang-hi #venueSection h2,
+body.lang-hi .venue-name,
+body.lang-hi #venueAddress,
+body.lang-hi #families .scratch-block .lede {
+  word-break: keep-all;
+  line-break: strict;
+}
+.panel p,
+.panel h2,
+.panel .lede,
+.letter,
+.footer,
+.gold-btn,
+.primary,
+.text-btn,
+.choice button,
+.dock-btn,
+.count-unit,
+.countline,
+.section-mark,
+.event-date,
+.event-note,
+.dress,
+.hashtag,
+.venue-note,
+.reply-as {
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .sloka-line .ch,
 .letter .names .ch,
-.person-name .ch {
-  display: inline-block;
+.person-name .ch,
+.event h3 .ch,
+#venueSection h2 .ch,
+#venueSection .venue-name .ch,
+#venueSection #venueAddress .ch,
+#families .scratch-block .lede .ch {
+  display: inline;
+  white-space: inherit;
   opacity: 0;
   transform: translateY(0.35em);
   filter: blur(2px);
@@ -1284,10 +1348,7 @@ body.lang-hi .tap-hint { letter-spacing: 0.04em; padding-inline-end: 0; font-siz
   animation: familyRiseIn 0.65s ease 0.95s both;
 }
 #families .scratch-block .lede .ch {
-  display: inline-block;
-  opacity: 0;
   transform: translateY(0.3em);
-  filter: blur(2px);
 }
 #families .scratch-block .lede .ch.is-in {
   animation: slokaGlyphIn 0.34s cubic-bezier(0.22, 0.8, 0.2, 1) forwards;
@@ -2703,10 +2764,7 @@ body.lang-hi .count-unit span {
   animation: eventCopyIn 0.7s cubic-bezier(0.22, 0.8, 0.2, 1) 0.88s both;
 }
 .event h3 .ch {
-  display: inline-block;
-  opacity: 0;
   transform: translateY(0.3em);
-  filter: blur(2px);
 }
 .event h3 .ch.is-in {
   animation: slokaGlyphIn 0.36s cubic-bezier(0.22, 0.8, 0.2, 1) forwards;
@@ -3174,10 +3232,7 @@ body.lang-hi .text-btn:focus-visible { font-size: 1.08rem; }
 #venueSection h2 .ch,
 #venueSection .venue-name .ch,
 #venueSection #venueAddress .ch {
-  display: inline-block;
-  opacity: 0;
   transform: translateY(0.28em);
-  filter: blur(2px);
 }
 #venueSection h2 .ch.is-in,
 #venueSection .venue-name .ch.is-in,

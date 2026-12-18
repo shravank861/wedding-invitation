@@ -507,7 +507,7 @@
     parts.forEach((glyph) => {
       const ch = document.createElement("span");
       ch.className = "ch";
-      ch.textContent = glyph === " " ? "\u00a0" : glyph;
+      ch.textContent = glyph === " " ? " " : glyph;
       el.appendChild(ch);
     });
 
@@ -551,7 +551,7 @@
       parts.forEach((glyph) => {
         const ch = document.createElement("span");
         ch.className = "ch";
-        ch.textContent = glyph === " " ? "\u00a0" : glyph;
+        ch.textContent = glyph === " " ? " " : glyph;
         line.appendChild(ch);
       });
     });
