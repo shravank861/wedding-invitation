@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a2521">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wedding Invitation">
+  <meta property="og:description" content="">
+  <title>Wedding Invitation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to invitation</a>
+  <div class="ground" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <div class="dock">
+    <button type="button" class="dock-btn" id="langBtn" aria-label="Switch language">हिं</button>
+    <button type="button" class="dock-btn" id="bellBtn" aria-label="Ring the temple bell">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v1.05A6 6 0 0 1 18 11v2.8l1.2 2.1a1 1 0 0 1-.87 1.5H5.67a1 1 0 0 1-.87-1.5L6 13.8V11a6 6 0 0 1 5-5.95V4a1 1 0 0 1 1-1zm-1.8 16.2a2 2 0 0 0 3.6 0h-3.6z"/></svg>
+    </button>
+    <button type="button" class="dock-btn" id="musicBtn" aria-pressed="false" aria-label="Play music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 17.5A2.5 2.5 0 1 1 6.2 15H8V6.4l9-1.8v8.15A2.5 2.5 0 1 1 14.8 11H17V6.2L9 7.8v7.05A2.5 2.5 0 0 1 9 17.5z"/></svg>
+    </button>
+  </div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="rose" viewBox="0 0 120 120">
+      <ellipse cx="30" cy="86" rx="18" ry="7" fill="#7d8f70" transform="rotate(-28 30 86)"/>
+      <ellipse cx="94" cy="78" rx="16" ry="6" fill="#6d7b62" transform="rotate(26 94 78)"/>
+      <ellipse cx="60" cy="40" rx="13" ry="18" fill="#e7b4ae" stroke="#c98480" stroke-width="0.6"/>
+      <ellipse cx="60" cy="80" rx="13" ry="18" fill="#e7b4ae" stroke="#c98480" stroke-width="0.6"/>
+      <ellipse cx="40" cy="60" rx="18" ry="13" fill="#f0c4be" stroke="#c98480" stroke-width="0.6"/>
+      <ellipse cx="80" cy="60" rx="18" ry="13" fill="#f0c4be" stroke="#c98480" stroke-width="0.6"/>
+      <ellipse cx="46" cy="46" rx="12" ry="15" fill="#e8b7b2" transform="rotate(-24 46 46)"/>
+      <ellipse cx="74" cy="46" rx="12" ry="15" fill="#e8b7b2" transform="rotate(24 74 46)"/>
+      <circle cx="60" cy="60" r="10" fill="#f7ddd8"/>
+      <circle cx="60" cy="60" r="4" fill="#d98984"/>
+      <path d="M16 36c14 2 16 16 8 22" fill="none" stroke="#c6a15b" stroke-width="1"/>
+      <path d="M104 32c-12 2-18 14-8 22" fill="none" stroke="#c6a15b" stroke-width="1"/>
+    </symbol>
+  </svg>
+
+  <header class="cover" id="cover">
+    <div class="card3d" id="card3d">
+      <div class="pocket paper">
+        <div class="paper-inner">
+          <p class="om" data-cfg="copy.om"></p>
+          <p class="eyebrow" data-cfg="copy.joy"></p>
+          <h1 class="names">
+            <span data-person="groom"></span>
+            <em data-cfg="copy.and"></em>
+            <span data-person="bride"></span>
+          </h1>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="request" data-cfg="copy.request"></p>
+          <p class="date-line" data-cfg="wedding.dateLine"></p>
+          <p class="muhurat" data-cfg="wedding.muhurat"></p>
+          <button type="button" class="gold-btn" id="enterBtn" data-cfg="copy.enter"></button>
+        </div>
+      </div>
+
+      <div class="flap paper" id="flap">
+        <div class="paper-inner">
+          <svg class="rose-corner rc-tl" aria-hidden="true"><use href="#rose"/></svg>
+          <svg class="rose-corner rc-tr" aria-hidden="true"><use href="#rose"/></svg>
+          <svg class="rose-corner rc-bl" aria-hidden="true"><use href="#rose"/></svg>
+          <svg class="rose-corner rc-br" aria-hidden="true"><use href="#rose"/></svg>
+          <p class="dear" id="dearLine" hidden></p>
+          <div class="arch-block">
+            <svg class="arch" viewBox="0 0 300 180" aria-hidden="true">
+              <path d="M26 176 V78 C26 22 274 22 274 78 V176" fill="none" stroke="#6d7b62" stroke-width="1.4"/>
+              <path d="M38 176 V82 C38 36 262 36 262 82 V176" fill="none" stroke="#c6a15b" stroke-width="0.8"/>
+            </svg>
+            <div class="arch-copy">
+              <p class="script" data-cfg="cover.title"></p>
+              <p class="for-you" data-cfg="cover.subtitle"></p>
+            </div>
+          </div>
+          <div class="seal-wrap">
+            <button type="button" class="seal" id="sealBtn" aria-label="Open the invitation">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="58" fill="#3e4a38"/>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#e6d3a4" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#c6a15b" stroke-width="0.7"/>
+                <g fill="none" stroke="#e6d3a4" stroke-width="0.9">
+                  <ellipse cx="60" cy="32" rx="5" ry="11"/>
+                  <ellipse cx="60" cy="88" rx="5" ry="11"/>
+                  <ellipse cx="32" cy="60" rx="11" ry="5"/>
+                  <ellipse cx="88" cy="60" rx="11" ry="5"/>
+                  <ellipse cx="40" cy="40" rx="5" ry="11" transform="rotate(-45 40 40)"/>
+                  <ellipse cx="80" cy="40" rx="5" ry="11" transform="rotate(45 80 40)"/>
+                  <ellipse cx="40" cy="80" rx="5" ry="11" transform="rotate(45 40 80)"/>
+                  <ellipse cx="80" cy="80" rx="5" ry="11" transform="rotate(-45 80 80)"/>
+                </g>
+                <circle cx="60" cy="60" r="16" fill="none" stroke="#e6d3a4" stroke-width="0.8"/>
+              </svg>
+              <span class="seal-letters" id="sealLetters"></span>
+              <span class="tassel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </button>
+          </div>
+          <p class="mantra" data-cfg="copy.invocation"></p>
+          <p class="tap-hint" data-cfg="cover.hint"></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="panel" id="families">
+      <p class="om" data-cfg="copy.om"></p>
+      <p class="eyebrow" data-cfg="copy.blessing"></p>
+      <div class="family" id="groomFamily"></div>
+      <p class="with" data-cfg="copy.and"></p>
+      <div class="family" id="brideFamily"></div>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="request" data-cfg="copy.together"></p>
+      <p class="date-line" data-cfg="wedding.dateLine"></p>
+      <p class="muhurat" data-cfg="wedding.muhurat"></p>
+    </section>
+
+    <section class="panel" id="countdownSection">
+      <h2 data-cfg="copy.countdownTitle"></h2>
+      <p class="lede" id="countdownSub" data-cfg="copy.countdownSub"></p>
+      <div class="ticks" id="ticks" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="eventsSection">
+      <h2 data-cfg="copy.celebrationsTitle"></h2>
+      <p class="lede" data-cfg="copy.celebrationsSub"></p>
+      <div id="events"></div>
+    </section>
+
+    <section class="panel" id="vowsSection">
+      <h2 data-cfg="copy.vowsTitle"></h2>
+      <p class="lede" data-cfg="copy.vowsLead"></p>
+      <div class="diyas" id="diyas"></div>
+      <p class="vow-blessing" id="vowBlessing" hidden></p>
+    </section>
+
+    <section class="panel" id="venueSection">
+      <h2 data-cfg="copy.venueTitle"></h2>
+      <p class="venue-name" id="venueName"></p>
+      <p id="venueAddress"></p>
+      <p class="lede" id="venueNote" data-cfg="venue.note"></p>
+      <div class="venue-actions">
+        <a class="text-btn" id="venueMap" target="_blank" rel="noopener" data-cfg="copy.openMaps"></a>
+        <button type="button" class="text-btn" id="venueCal" data-cfg="copy.addCalendar"></button>
+      </div>
+    </section>
+
+    <section class="panel" id="rsvpSection">
+      <h2 data-cfg="copy.rsvpTitle"></h2>
+      <p class="lede" data-cfg="rsvp.by"></p>
+      <form name="rsvp" id="rsvpForm" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="rsvp">
+        <p class="hp"><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="attending" id="attendingField" value="">
+        <input type="hidden" name="events" id="eventsField" value="">
+        <label class="field">
+          <span data-cfg="form.nameLabel"></span>
+          <input name="name" id="guestName" required autocomplete="name" maxlength="80">
+        </label>
+        <label class="field">
+          <span data-cfg="form.phoneLabel"></span>
+          <input name="phone" id="guestPhone" autocomplete="tel" inputmode="tel" maxlength="20">
+        </label>
+        <div class="choice" role="group" aria-label="Reply">
+          <button type="button" id="acceptBtn" data-cfg="copy.accept" aria-pressed="false"></button>
+          <button type="button" id="declineBtn" data-cfg="copy.decline" aria-pressed="false"></button>
+        </div>
+        <div id="yesFields">
+          <label class="field">
+            <span data-cfg="form.guestsLabel"></span>
+            <select name="guests" id="guests"></select>
+          </label>
+          <label class="field">
+            <span data-cfg="form.mealLabel"></span>
+            <select name="meal" id="meal"></select>
+          </label>
+          <div class="field">
+            <span data-cfg="form.eventsLabel"></span>
+            <div class="checks" id="eventChecks"></div>
+          </div>
+        </div>
+        <label class="field">
+          <span data-cfg="form.noteLabel"></span>
+          <textarea name="message" id="guestNote" maxlength="500"></textarea>
+        </label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="primary" data-cfg="form.submit"></button>
+        <button type="button" class="primary whatsapp" id="waBtn" data-cfg="form.whatsapp"></button>
+      </form>
+      <div id="rsvpThanks" hidden>
+        <p class="thanks" id="thanksText"></p>
+        <p class="fine" id="thanksNote"></p>
+      </div>
+    </section>
+
+    <footer class="panel footer">
+      <p class="eyebrow" data-cfg="copy.closing"></p>
+      <p class="hashtag" data-cfg="copy.hashtag"></p>
+      <p class="fine" data-cfg="copy.footerNote"></p>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="panel"><p>Please enable JavaScript to open this invitation.</p></div>
+  </noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
