@@ -54,17 +54,17 @@ window.INVITE = {
      सौ.कां. (Saubhagyakankshini) for the bride. Leave empty to hide. */
   families: {
     groom: {
-      honorific: { en: "Chi.", hi: "चि." },
+      honorific: { en: "Chiranjeev", hi: "चि." },
       role: { en: "Son of", hi: "सुपुत्र" },
       parents: "Smt. Anita Devi & Shri Jawahar Lal Singh",
       parentsHindi: "श्रीमती अनीता देवी एवं श्री जवाहर लाल सिंह",
       home: { en: "Godda", hi: "गोड्डा" },
     },
     bride: {
-      honorific: { en: "Sau. Ka.", hi: "सौ.कां." },
+      honorific: { en: "Saubhagyakankshini", hi: "सौ.कां." },
       role: { en: "Daughter of", hi: "सुपुत्री" },
-      parents: "Smt. Kiran & Shri Kamar Sachida Nand",
-      parentsHindi: "श्रीमती किरण एवं श्री कमर सचिदानन्द",
+      parents: "Smt. Kiran & Shri Kumar Sachida Nand",
+      parentsHindi: "श्रीमती किरण एवं श्री कुमार सचिदानन्द",
       home: { en: "Godda", hi: "गोड्डा" },
     },
   },
@@ -130,24 +130,26 @@ window.INVITE = {
   placeholders: [
     {
       src: "images/gallery-couple.webp",
-      caption: { en: "Together before Agni", hi: "अग्नि के समक्ष" },
-      alt: { en: "The couple at the sacred fire", hi: "अग्नि के समक्ष युगल" },
+      caption: { en: "Before the sacred fire", hi: "पवित्र अग्नि के समक्ष" },
+      alt: { en: "A painted scene before the sacred fire", hi: "पवित्र अग्नि के समक्ष एक चित्रित दृश्य" },
     },
     {
       src: "images/gallery-bride.webp",
-      caption: { en: "The bride", hi: "वधू" },
-      alt: { en: "Portrait of the bride", hi: "वधू का चित्र" },
+      caption: { en: "A bride adorned", hi: "सज्जित वधू" },
+      alt: { en: "A painted bride, offered as a blessing", hi: "आशीर्वाद स्वरूप एक चित्रित वधू" },
     },
     {
       src: "images/gallery-groom.webp",
-      caption: { en: "The groom", hi: "वर" },
-      alt: { en: "Portrait of the groom", hi: "वर का चित्र" },
+      caption: { en: "A groom garlanded", hi: "मालाधारी वर" },
+      alt: { en: "A painted groom, offered as a blessing", hi: "आशीर्वाद स्वरूप एक चित्रित वर" },
     },
   ],
 
   copy: {
     om: "ॐ",
     invocation: "ॐ  श्री गणेशाय नमः",
+    slokaLine1: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
+    slokaLine2: "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
     joy: { en: "With joy in our hearts", hi: "हर्षोल्लास सहित" },
     and: { en: "weds", hi: "संग" },
     request: {
@@ -159,10 +161,10 @@ window.INVITE = {
       hi: "दोनों परिवार आपको सादर आमंत्रित करते हैं",
     },
     blessing: {
-      en: "With the blessings of Shri Ganesh and our elders",
+      en: "With the blessings of Shri Ganesh\nand our elders",
       hi: "श्री गणेश एवं बुजुर्गों के आशीर्वाद से",
     },
-    enter: { en: "Come celebrate with us", hi: "आइए, उत्सव में शामिल हों" },
+    enter: { en: "Enter with your blessings", hi: "आशीर्वाद सहित पधारें" },
     letterTease: {
       en: "We look forward to your blessings",
       hi: "आपके आशीर्वाद की प्रतीक्षा है",
@@ -179,18 +181,22 @@ window.INVITE = {
     scratchHint: { en: "Scratch here", hi: "यहाँ खुरचें" },
     saveDate: { en: "The auspicious day", hi: "शुभ तिथि" },
     galleryMark: { en: "॥ शुभ आरंभ ॥", hi: "॥ शुभ आरंभ ॥" },
-    galleryTitle: { en: "Blessed beginnings", hi: "मंगलमय यात्रा" },
+    galleryTitle: { en: "Auspicious scenes", hi: "मंगल दृश्य" },
     galleryLead: {
-      en: "Moments from the journey that brings us before the sacred fire",
-      hi: "वो पावन पल, जो हमें अग्नि के समक्ष ले आए",
+      en: "Painted blessings for the journey toward the sacred fire",
+      hi: "पवित्र अग्नि की ओर इस यात्रा के चित्रित आशीर्वाद",
+    },
+    venueScene: {
+      en: "An auspicious scene, offered in blessing",
+      hi: "आशीर्वाद स्वरूप एक मंगल दृश्य",
     },
     countdownTitle: { en: "Counting the auspicious days", hi: "शुभ घड़ी की प्रतीक्षा" },
     countdownSub: { en: "Until the seven sacred vows", hi: "सात फेरों तक" },
     today: { en: "The auspicious day has arrived", hi: "आज वह शुभ दिन है" },
     days: { en: "Days", hi: "दिन" },
     hours: { en: "Hours", hi: "घंटे" },
-    minutes: { en: "Minutes", hi: "मिनट" },
-    seconds: { en: "Seconds", hi: "सेकंड" },
+    minutes: { en: "Min", hi: "मिनट" },
+    seconds: { en: "Sec", hi: "सेकंड" },
     celebrationsMark: { en: "॥ मांगलिक कार्यक्रम ॥", hi: "॥ मांगलिक कार्यक्रम ॥" },
     celebrationsTitle: { en: "Sacred Rituals", hi: "मंगल उत्सव" },
     celebrationsSub: {
@@ -210,8 +216,8 @@ window.INVITE = {
     },
     venueMark: { en: "॥ शुभ स्थल ॥", hi: "॥ शुभ स्थल ॥" },
     venueTitle: { en: "Where we unite", hi: "जहाँ बंधन होगा" },
-    openMaps: { en: "Find the way", hi: "मार्ग देखें" },
-    addCalendar: { en: "Save the date", hi: "तिथि सहेजें" },
+    openMaps: { en: "Directions", hi: "मार्ग देखें" },
+    addCalendar: { en: "Add to calendar", hi: "कैलेंडर में जोड़ें" },
     rsvpTitle: { en: "We'd love to have you", hi: "आप आएँ, तो बहुत खुशी होगी" },
     rsvpLead: {
       en: "If you can come, our joy is complete — if not, your blessings mean just as much",
@@ -222,8 +228,8 @@ window.INVITE = {
     closing: { en: "We look forward to seeing you", hi: "आपसे मिलने की प्रतीक्षा है" },
     hashtag: "#DrPritiWedsShravan",
     footerNote: {
-      en: "With love — families of Shravan & Dr. Priti",
-      hi: "सप्रेम — श्रवण एवं डॉ. प्रीति के परिवार",
+      en: "With love — families of Dr. Priti & Shravan",
+      hi: "सप्रेम — डॉ. प्रीति एवं श्रवण के परिवार",
     },
     reopen: { en: "Back to the envelope", hi: "लिफाफे पर लौटें" },
   },

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="360" viewBox="0 0 400 360">
+<g transform="translate(42 78) scale(0.72)" opacity="0.2">
+<g fill="none" stroke="#7a3048" stroke-width="1.35" stroke-linecap="round">
+<ellipse rx="7.2" ry="18" transform="rotate(0) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(45) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(90) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(135) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(180) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(225) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(270) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(315) translate(0 -21)"/>
+</g>
+<g fill="none" stroke="#a9783c" stroke-width="1.15" stroke-linecap="round">
+<ellipse rx="4.4" ry="11" transform="rotate(22.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(67.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(112.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(157.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(202.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(247.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(292.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(337.5) translate(0 -13)"/>
+<circle r="6.4"/>
+</g>
+<circle r="2.5" fill="#a9783c"/>
+</g>
+<g transform="translate(358 188) scale(0.68)" opacity="0.2">
+<g fill="none" stroke="#7a3048" stroke-width="1.35" stroke-linecap="round">
+<ellipse rx="7.2" ry="18" transform="rotate(0) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(45) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(90) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(135) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(180) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(225) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(270) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(315) translate(0 -21)"/>
+</g>
+<g fill="none" stroke="#a9783c" stroke-width="1.15" stroke-linecap="round">
+<ellipse rx="4.4" ry="11" transform="rotate(22.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(67.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(112.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(157.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(202.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(247.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(292.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(337.5) translate(0 -13)"/>
+<circle r="6.4"/>
+</g>
+<circle r="2.5" fill="#a9783c"/>
+</g>
+<g transform="translate(46 292) scale(0.6)" opacity="0.2">
+<g fill="none" stroke="#7a3048" stroke-width="1.35" stroke-linecap="round">
+<ellipse rx="7.2" ry="18" transform="rotate(0) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(45) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(90) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(135) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(180) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(225) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(270) translate(0 -21)"/>
+<ellipse rx="7.2" ry="18" transform="rotate(315) translate(0 -21)"/>
+</g>
+<g fill="none" stroke="#a9783c" stroke-width="1.15" stroke-linecap="round">
+<ellipse rx="4.4" ry="11" transform="rotate(22.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(67.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(112.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(157.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(202.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(247.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(292.5) translate(0 -13)"/>
+<ellipse rx="4.4" ry="11" transform="rotate(337.5) translate(0 -13)"/>
+<circle r="6.4"/>
+</g>
+<circle r="2.5" fill="#a9783c"/>
+</g>
+</svg>

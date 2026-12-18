@@ -7,8 +7,14 @@
     open: false,
     attending: "",
     lit: new Set(),
+    timelineLocked: false,
+    ritualIdleTimer: 0,
+    ritualAutoToken: 0,
+    ritualAutoScrolling: false,
+    ritualLastInput: 0,
     audio: { ctx: null, nodes: [], el: null, on: false },
   };
+  const RITUAL_IDLE_MS = 30000;
 
   const $ = (sel) => document.querySelector(sel);
   const guestTo = new URLSearchParams(location.search).get("to");
@@ -108,7 +114,33 @@
       el.textContent = t(lookup(el.dataset.cfg));
     });
     document.querySelectorAll("[data-person]").forEach((el) => {
-      el.textContent = personName(el.dataset.person, false);
+      const next = personName(el.dataset.person, false);
+      el.dataset.nameText = next;
+      if (el.classList.contains("is-written") || el.querySelector(".ch")) {
+        writeTextLine(el, { instant: true, text: next });
+      } else {
+        el.textContent = next;
+      }
+    });
+    paintSlokas();
+  }
+
+  function paintSlokas() {
+    const texts = [t(lookup("copy.slokaLine1")), t(lookup("copy.slokaLine2"))];
+    document.querySelectorAll("#letterSloka, #pageSloka, #envelopeSloka").forEach((root) => {
+      const lines = [...root.querySelectorAll(".sloka-line")];
+      const changed = lines.some((line, i) => (line.dataset.slokaText || "") !== (texts[i] || ""));
+      lines.forEach((line, i) => {
+        line.dataset.slokaText = texts[i] || "";
+      });
+      if (root.classList.contains("is-writing")) return;
+      if (root.classList.contains("is-written")) {
+        if (changed) writeSloka(root, { instant: true });
+        return;
+      }
+      lines.forEach((line) => {
+        line.textContent = line.dataset.slokaText || "";
+      });
     });
   }
 
@@ -120,8 +152,11 @@
       const parents = state.lang === "hi" && family.parentsHindi ? family.parentsHindi : family.parents;
       const home = t(family.home);
       const honorific = t(family.honorific);
+      const essence = t(family.essence);
+      const fullName = personName(side, true);
       node.innerHTML = `
-        <h3>${honorific ? `<small class="honorific">${esc(honorific)}</small>` : ""}<span class="person-name">${esc(personName(side, true))}</span></h3>
+        <h3>${honorific ? `<small class="honorific">${esc(honorific)}</small>` : ""}<span class="person-name" data-name-text="${esc(fullName)}">${esc(fullName)}</span></h3>
+        ${essence ? `<p class="essence">${esc(essence)}</p>` : ""}
         <p class="lineage">
           ${t(family.role) ? `<span class="role">${esc(t(family.role))}</span>` : ""}
           ${parents ? `<span class="parents">${esc(parents)}</span>` : ""}
@@ -225,11 +260,11 @@
           <p class="event-note">${esc(t(event.note))}</p>
           ${ownPlace ? `<p class="event-place">${esc(ownPlace)}</p>` : ""}
           ${event.dress ? `<p class="dress"><span>${esc(t(cfg.copy.attire))}</span> ${esc(t(event.dress))}</p>` : ""}
-          <div class="event-actions">
+          ${event.id === "wedding" ? `<div class="event-actions">
             <a href="${esc(venueMapLink(place))}" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(t(cfg.copy.openMaps))}</span></a>
             <i class="event-sep" aria-hidden="true">✦</i>
             <button type="button" data-ics="${esc(event.id)}"><svg class="btn-icon" aria-hidden="true"><use href="#i-cal"/></svg><span>${esc(t(cfg.copy.addCalendar))}</span></button>
-          </div>
+          </div>` : ""}
         </article>`;
     }).join("");
 
@@ -276,7 +311,11 @@
     const field = document.getElementById("guestName");
     if (field) field.value = name;
     const reply = document.getElementById("replyAs");
-    if (reply) reply.textContent = t(cfg.copy.replyAs).replace("{name}", name);
+    const personal = (guestTo || "").trim();
+    if (reply) {
+      reply.hidden = !personal;
+      reply.textContent = personal ? t(cfg.copy.replyAs).replace("{name}", name) : "";
+    }
   }
 
   function renderGallery() {
@@ -306,6 +345,8 @@
     $("#langBtn").setAttribute("aria-label", state.lang === "hi" ? "English" : "हिन्दी");
     $("#venueName").textContent = t(cfg.venue.name);
     $("#venueAddress").textContent = t(cfg.venue.address);
+    const venueImg = document.querySelector(".venue-art img");
+    if (venueImg) venueImg.alt = t(cfg.copy.venueScene);
     $("#venueMap").href = venueMapLink(cfg.venue);
   }
 
@@ -322,6 +363,20 @@
     $("#waBtn").hidden = !wa;
   }
 
+  function paintCornerSwastiks() {
+    const mark =
+      '<span class="corner-swastik corner-swastik--tl" aria-hidden="true"><svg class="sym"><use href="#swastik"/></svg></span>' +
+      '<span class="corner-swastik corner-swastik--tr" aria-hidden="true"><svg class="sym"><use href="#swastik"/></svg></span>';
+    document.querySelectorAll("main .panel").forEach((panel) => {
+      if (panel.querySelector(".corner-swastik")) return;
+      panel.insertAdjacentHTML("afterbegin", mark);
+    });
+    const letter = document.querySelector(".letter-inner");
+    if (letter && !letter.querySelector(".corner-swastik")) {
+      letter.insertAdjacentHTML("afterbegin", mark);
+    }
+  }
+
   function paint() {
     applyBinds();
     paintFamilies();
@@ -331,9 +386,11 @@
     renderDiyas();
     renderGallery();
     showSections();
+    paintCornerSwastiks();
     updateCountdown();
     paintSubmit();
     watchReveal();
+    watchFamiliesPage();
     const scratch = document.getElementById("scratch");
     if (scratch) scratch.setAttribute("aria-label", t(cfg.copy.scratchAria));
     const thanks = $("#rsvpThanks");
@@ -394,6 +451,174 @@
     document.documentElement.classList.remove("is-sealed");
     document.body.classList.remove("is-sealed");
     watchReveal();
+    watchFamiliesPage();
+    watchVenuePage();
+  }
+
+  async function playFamiliesPage(root) {
+    if (!root || root.dataset.familiesPlayed === "1") return;
+    root.dataset.familiesPlayed = "1";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root.classList.add("is-in", "is-choreo", "is-staging");
+    if (!reduce) await waitMs(420);
+    await writeSloka(document.getElementById("pageSloka"), {
+      delay: reduce ? 0 : 100,
+      perGlyph: 40,
+      instant: reduce,
+    });
+    if (!reduce) await waitMs(160);
+    await writeCoupleNames(root, { delay: reduce ? 0 : 60, perGlyph: 58, instant: reduce });
+    root.classList.add("is-page-ready");
+    if (!reduce) await waitMs(380);
+    const scratchLede = root.querySelector(".scratch-block .lede");
+    if (scratchLede) {
+      const text = scratchLede.dataset.nameText || scratchLede.textContent || "";
+      scratchLede.dataset.nameText = text;
+      await writeTextLine(scratchLede, {
+        text,
+        instant: reduce,
+        delay: reduce ? 0 : 60,
+        perGlyph: 42,
+      });
+    }
+    root.classList.add("is-scratch-ready");
+    if (!reduce) {
+      window.setTimeout(() => ringBell(), 180);
+    }
+  }
+
+  function segmentText(text) {
+    const value = String(text || "");
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      try {
+        return [...new Intl.Segmenter("hi", { granularity: "grapheme" }).segment(value)].map((part) => part.segment);
+      } catch (_) { /* fall through */ }
+    }
+    return Array.from(value);
+  }
+
+  function writeTextLine(el, options = {}) {
+    if (!el) return Promise.resolve();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const source = options.text != null ? String(options.text) : (el.dataset.nameText || el.dataset.slokaText || el.textContent || "");
+    if (options.text != null) el.dataset.nameText = source;
+    const parts = segmentText(source);
+    el.textContent = "";
+    parts.forEach((glyph) => {
+      const ch = document.createElement("span");
+      ch.className = "ch";
+      ch.textContent = glyph === " " ? "\u00a0" : glyph;
+      el.appendChild(ch);
+    });
+
+    if (reduce || options.instant) {
+      el.classList.remove("is-writing");
+      el.classList.add("is-written", "is-static");
+      el.querySelectorAll(".ch").forEach((ch) => ch.classList.add("is-in"));
+      return Promise.resolve();
+    }
+
+    el.classList.remove("is-written", "is-static");
+    el.classList.add("is-writing");
+    const startDelay = options.delay || 0;
+    const perGlyph = options.perGlyph || 56;
+
+    return new Promise((resolve) => {
+      window.setTimeout(async () => {
+        const glyphs = [...el.querySelectorAll(".ch")];
+        for (let g = 0; g < glyphs.length; g += 1) {
+          glyphs[g].classList.add("is-in");
+          await waitMs(perGlyph);
+        }
+        el.classList.remove("is-writing");
+        el.classList.add("is-written");
+        resolve();
+      }, startDelay);
+    });
+  }
+
+  function writeSloka(root, options = {}) {
+    if (!root) return Promise.resolve();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lines = [...root.querySelectorAll(".sloka-line")];
+    if (!lines.length) return Promise.resolve();
+
+    lines.forEach((line) => {
+      const source = line.dataset.slokaText || line.textContent || "";
+      line.dataset.slokaText = source;
+      const parts = segmentText(source);
+      line.textContent = "";
+      parts.forEach((glyph) => {
+        const ch = document.createElement("span");
+        ch.className = "ch";
+        ch.textContent = glyph === " " ? "\u00a0" : glyph;
+        line.appendChild(ch);
+      });
+    });
+
+    if (reduce || options.instant) {
+      root.classList.remove("is-writing");
+      root.classList.add("is-written");
+      lines.forEach((line) => {
+        line.classList.add("is-static");
+        line.querySelectorAll(".ch").forEach((ch) => ch.classList.add("is-in"));
+      });
+      return Promise.resolve();
+    }
+
+    root.classList.remove("is-written");
+    root.classList.add("is-writing");
+    const startDelay = options.delay || 0;
+    const perGlyph = options.perGlyph || 48;
+
+    return new Promise((resolve) => {
+      window.setTimeout(async () => {
+        for (let i = 0; i < lines.length; i += 1) {
+          const line = lines[i];
+          lines.forEach((node) => node.classList.toggle("is-active", node === line));
+          const glyphs = [...line.querySelectorAll(".ch")];
+          for (let g = 0; g < glyphs.length; g += 1) {
+            glyphs[g].classList.add("is-in");
+            await waitMs(perGlyph);
+          }
+          line.classList.remove("is-active");
+          await waitMs(220);
+        }
+        root.classList.remove("is-writing");
+        root.classList.add("is-written");
+        resolve();
+      }, startDelay);
+    });
+  }
+
+  async function writeCoupleNames(root, options = {}) {
+    if (!root) return;
+    const names = [...root.querySelectorAll("[data-person], .person-name")];
+    if (!names.length) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const and = root.querySelector("em, .with");
+    root.classList.add("is-writing-names");
+    if (and) and.classList.remove("is-in");
+
+    for (let i = 0; i < names.length; i += 1) {
+      const el = names[i];
+      const text = el.dataset.nameText || el.textContent || "";
+      el.dataset.nameText = text;
+      await writeTextLine(el, {
+        text,
+        instant: reduce || options.instant,
+        delay: i === 0 ? (options.delay || 0) : 0,
+        perGlyph: options.perGlyph || 58,
+      });
+      if (i === 0 && and && !reduce && !options.instant) {
+        and.classList.add("is-in");
+        await waitMs(280);
+      } else if (i === 0 && and) {
+        and.classList.add("is-in");
+      }
+    }
+    root.classList.remove("is-writing-names");
+    root.classList.add("is-names-written");
   }
 
   function openInvite() {
@@ -421,12 +646,19 @@
       window.setTimeout(() => ringBell(), 3350);
     }
     steps.forEach(([name, delay]) => window.setTimeout(() => card.classList.add(name), delay));
+    /* Write Ganesh sloka, then animate the couple names. */
+    window.setTimeout(() => {
+      const letterNames = document.querySelector(".letter .names");
+      writeSloka(document.getElementById("letterSloka"), { delay: reduce ? 0 : 120, perGlyph: 42 })
+        .then(() => writeCoupleNames(letterNames, { delay: reduce ? 0 : 180, perGlyph: 62 }))
+        .then(() => {
+          if (letterNames) {
+            letterNames.tabIndex = -1;
+            letterNames.focus({ preventScroll: true });
+          }
+        });
+    }, reduce ? 40 : 2580);
     window.setTimeout(unsealPage, reduce ? 80 : 3600);
-    const heading = document.querySelector(".letter h1");
-    if (heading) {
-      heading.tabIndex = -1;
-      window.setTimeout(() => heading.focus({ preventScroll: true }), reduce ? 0 : 4000);
-    }
   }
 
   function returnToEnvelope() {
@@ -459,23 +691,237 @@
     });
   }
 
+  function settleEventCard(card) {
+    if (!card || card.classList.contains("is-settled")) return;
+    window.setTimeout(() => card.classList.add("is-settled"), 1400);
+  }
+
+  function setRitualEntryPath(card) {
+    if (!card) return;
+    const cards = ritualCards();
+    const index = Math.max(0, cards.indexOf(card));
+    const vw = Math.max(320, window.innerWidth);
+    const vh = Math.max(480, window.innerHeight);
+    const pattern = index % 3;
+    const fromX = pattern === 0 ? vw * 0.42 : pattern === 1 ? -vw * 0.42 : vw * (Math.random() * 0.12 - 0.06);
+    const fromY = -(vh * (0.92 + (index % 2) * 0.12));
+    const fromRot = pattern === 0 ? 28 : pattern === 1 ? -28 : 10;
+    card.style.setProperty("--from-x", fromX.toFixed(1));
+    card.style.setProperty("--from-y", fromY.toFixed(1));
+    card.style.setProperty("--from-rot", String(fromRot));
+  }
+
+  function revealEventCard(card) {
+    if (!card) return;
+    card.classList.remove("is-settled", "is-linked");
+    setRitualEntryPath(card);
+    /* Retrigger fall-in if the card was already revealed once. */
+    if (card.classList.contains("is-in")) {
+      card.classList.remove("is-in");
+      void card.offsetWidth;
+    }
+    card.classList.add("is-in");
+    settleEventCard(card);
+  }
+
+  function linkEventCard(card) {
+    if (!card) return;
+    card.classList.add("is-linked");
+  }
+
+  function setTimelineProgress(value) {
+    const root = document.getElementById("events");
+    if (!root) return;
+    root.style.setProperty("--progress", Math.max(0, Math.min(1, value)).toFixed(3));
+  }
+
+  function progressToCard(cards, index) {
+    const root = document.getElementById("events");
+    const card = cards[index];
+    if (!root || !card) return 0;
+    const y = card.offsetTop + 22;
+    return Math.max(0.04, Math.min(1, y / Math.max(1, root.offsetHeight)));
+  }
+
+  function animateTimelineTo(target, ms) {
+    const root = document.getElementById("events");
+    if (!root) return Promise.resolve();
+    const start = parseFloat(getComputedStyle(root).getPropertyValue("--progress")) || 0;
+    const t0 = performance.now();
+    root.classList.add("is-drawing");
+    return new Promise((resolve) => {
+      function frame(now) {
+        const t = Math.min(1, (now - t0) / ms);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setTimelineProgress(start + (target - start) * eased);
+        if (t < 1) requestAnimationFrame(frame);
+        else {
+          root.classList.remove("is-drawing");
+          resolve();
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function waitMs(ms) {
+    return new Promise((resolve) => window.setTimeout(resolve, ms));
+  }
+
+  function ritualCards() {
+    return [...document.querySelectorAll("#events .event")];
+  }
+
+  function allRitualsLinked() {
+    const cards = ritualCards();
+    return cards.length > 0 && cards.every((card) => card.classList.contains("is-linked"));
+  }
+
+  let ritualCardChain = Promise.resolve();
+
+  async function revealEventCopy(card) {
+    if (!card || card.classList.contains("is-copy-in")) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.classList.add("is-copy-in");
+    const title = card.querySelector("h3");
+    if (title) {
+      const text = title.dataset.nameText || title.textContent || "";
+      title.dataset.nameText = text;
+      await writeTextLine(title, {
+        text,
+        instant: reduce,
+        delay: reduce ? 0 : 80,
+        perGlyph: 52,
+      });
+    }
+  }
+
+  async function playRitualCard(card) {
+    if (!card || card.classList.contains("is-linked")) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    state.timelineLocked = true;
+    revealEventCard(card);
+    /* Wait for the off-screen fall + bounce, then animate the card copy. */
+    if (!reduce) await waitMs(1180);
+    await revealEventCopy(card);
+    if (!reduce) await waitMs(220);
+    const cards = ritualCards();
+    const index = cards.indexOf(card);
+    if (index >= 0) await animateTimelineTo(progressToCard(cards, index), reduce ? 0 : 920);
+    linkEventCard(card);
+    if (!reduce) ringBell();
+    if (allRitualsLinked()) state.timelineLocked = false;
+  }
+
+  function queueRitualCard(card) {
+    if (!card || card.dataset.ritualQueued === "1") return;
+    card.dataset.ritualQueued = "1";
+    ritualCardChain = ritualCardChain.then(() => playRitualCard(card)).catch(() => {});
+  }
+
   function watchEvents() {
-    const cards = [...document.querySelectorAll("#events .event")];
+    const cards = ritualCards();
     if (!cards.length) return;
-    if (!("IntersectionObserver" in window)) {
-      cards.forEach((card) => card.classList.add("is-in"));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cards.forEach((card) => {
+        revealEventCard(card);
+        card.classList.add("is-copy-in");
+        linkEventCard(card);
+      });
+      setTimelineProgress(1);
+      state.timelineLocked = false;
       return;
     }
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach((card) => queueRitualCard(card));
+      return;
+    }
+    setTimelineProgress(0);
+    state.timelineLocked = true;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const card = entry.target;
-        const index = cards.indexOf(card);
-        window.setTimeout(() => card.classList.add("is-in"), Math.max(0, index) * 70);
-        observer.unobserve(card);
+        observer.unobserve(entry.target);
+        queueRitualCard(entry.target);
       });
-    }, { threshold: 0.02, rootMargin: "0px 0px 35% 0px" });
+    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
     cards.forEach((card) => observer.observe(card));
+  }
+
+  function noteRitualUserInput() {
+    state.ritualLastInput = performance.now();
+    if (state.ritualAutoScrolling) {
+      state.ritualAutoToken += 1;
+      state.ritualAutoScrolling = false;
+    }
+    armRitualIdle();
+  }
+
+  function armRitualIdle() {
+    window.clearTimeout(state.ritualIdleTimer);
+    const section = document.getElementById("eventsSection");
+    if (!section || section.hidden || allRitualsLinked()) return;
+    state.ritualIdleTimer = window.setTimeout(() => {
+      tryRitualIdleAutoScroll();
+    }, RITUAL_IDLE_MS);
+  }
+
+  async function tryRitualIdleAutoScroll() {
+    const section = document.getElementById("eventsSection");
+    if (!section || section.hidden || allRitualsLinked()) return;
+    if (performance.now() - state.ritualLastInput < RITUAL_IDLE_MS - 40) {
+      armRitualIdle();
+      return;
+    }
+    const rect = section.getBoundingClientRect();
+    const near = rect.top < window.innerHeight * 0.92 && rect.bottom > window.innerHeight * 0.08;
+    if (!near) {
+      armRitualIdle();
+      return;
+    }
+
+    const token = (state.ritualAutoToken += 1);
+    state.ritualAutoScrolling = true;
+
+    while (state.ritualAutoScrolling && token === state.ritualAutoToken) {
+      const next = ritualCards().find((card) => !card.classList.contains("is-in"));
+      if (!next) break;
+      next.scrollIntoView({ behavior: "smooth", block: "center" });
+      await waitMs(2200);
+      if (token !== state.ritualAutoToken) return;
+    }
+
+    state.ritualAutoScrolling = false;
+    armRitualIdle();
+  }
+
+  function watchRitualIdle() {
+    const section = document.getElementById("eventsSection");
+    if (!section || section.hidden) return;
+
+    state.ritualLastInput = performance.now();
+    /* Ignore window scroll — programmatic auto-scroll would cancel itself. */
+    const onInput = (event) => {
+      if (event.type === "wheel" && Math.abs(event.deltaY) < 2 && Math.abs(event.deltaX) < 2) return;
+      noteRitualUserInput();
+    };
+    window.addEventListener("wheel", onInput, { passive: true });
+    window.addEventListener("touchmove", onInput, { passive: true });
+    window.addEventListener("keydown", (event) => {
+      if (!["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Spacebar", "Home", "End"].includes(event.key)) return;
+      noteRitualUserInput();
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      armRitualIdle();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      state.ritualLastInput = performance.now();
+      armRitualIdle();
+    }, { threshold: 0.12 });
+    observer.observe(section);
   }
 
   function initTimeline() {
@@ -484,6 +930,7 @@
     let frame = 0;
     function update() {
       frame = 0;
+      if (state.timelineLocked) return;
       const rect = root.getBoundingClientRect();
       const seen = window.innerHeight * 0.75 - rect.top;
       const progress = Math.max(0, Math.min(1, seen / Math.max(1, rect.height)));
@@ -593,9 +1040,24 @@
 
     function revealDate() {
       if (wrap.classList.contains("is-clear")) return;
+      drawing = false;
+      wrap.classList.remove("is-active");
       wrap.classList.add("is-clear");
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      wrap.querySelectorAll(".scratch-finger, .scratch-cue, .scratch-gleam").forEach((node) => {
+        node.hidden = true;
+        node.style.animation = "none";
+        node.style.opacity = "0";
+        node.style.visibility = "hidden";
+      });
       const panel = document.getElementById("revealed");
       if (panel) panel.classList.add("is-shown");
+      const countline = document.getElementById("countline");
+      if (countline) {
+        countline.hidden = false;
+        countline.classList.add("is-shown");
+      }
       ringBell();
       sparkleHeart(wrap);
       window.setTimeout(() => sparkleHeart(wrap, 1.15), 280);
@@ -603,9 +1065,15 @@
       updateCountdown();
     }
 
+    function endStroke() {
+      drawing = false;
+      if (!wrap.classList.contains("is-clear")) wrap.classList.remove("is-active");
+    }
+
     paintFoil();
     window.addEventListener("resize", paintFoil);
     canvas.addEventListener("pointerdown", (event) => {
+      if (wrap.classList.contains("is-clear")) return;
       wrap.classList.add("is-active");
       drawing = true;
       canvas.setPointerCapture(event.pointerId);
@@ -614,12 +1082,75 @@
     canvas.addEventListener("pointermove", (event) => {
       if (drawing) erase(event);
     });
-    canvas.addEventListener("pointerup", () => { drawing = false; });
-    canvas.addEventListener("pointerleave", () => { drawing = false; });
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+    canvas.addEventListener("pointerleave", endStroke);
+  }
+
+  async function playVenuePage(root) {
+    if (!root || root.dataset.venuePlayed === "1") return;
+    root.dataset.venuePlayed = "1";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root.classList.add("is-venue-choreo");
+    const mark = root.querySelector(".section-mark");
+    if (mark) mark.classList.add("is-in");
+    if (!reduce) await waitMs(200);
+    const title = root.querySelector("h2");
+    if (title) {
+      const text = title.textContent || t(cfg.copy.venueTitle);
+      await writeTextLine(title, {
+        text,
+        instant: reduce,
+        delay: reduce ? 0 : 60,
+        perGlyph: 46,
+      });
+    }
+    if (!reduce) await waitMs(160);
+    root.classList.add("is-venue-copy");
+    const nameEl = document.getElementById("venueName");
+    if (nameEl && nameEl.textContent.trim()) {
+      await writeTextLine(nameEl, {
+        text: nameEl.textContent,
+        instant: reduce,
+        delay: reduce ? 0 : 40,
+        perGlyph: 36,
+      });
+    }
+    if (!reduce) await waitMs(100);
+    const addrEl = document.getElementById("venueAddress");
+    if (addrEl && addrEl.textContent.trim()) {
+      await writeTextLine(addrEl, {
+        text: addrEl.textContent,
+        instant: reduce,
+        delay: 0,
+        perGlyph: 32,
+      });
+    }
+    root.classList.add("is-venue-ready");
+  }
+
+  function watchVenuePage() {
+    const root = document.getElementById("venueSection");
+    if (!root || root.hidden) return;
+    if (root.dataset.venuePlayed === "1") return;
+    if (root.dataset.venueWatching === "1") return;
+    root.dataset.venueWatching = "1";
+    if (!("IntersectionObserver" in window)) {
+      playVenuePage(root);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.22);
+      if (!visible) return;
+      observer.disconnect();
+      playVenuePage(root);
+    }, { threshold: [0.22, 0.35, 0.5] });
+    observer.observe(root);
   }
 
   function watchReveal() {
-    const nodes = document.querySelectorAll(".panel, .shot, .havan, .elephants, .venue-art");
+    const nodes = [...document.querySelectorAll(".panel, .shot, .havan, .elephants, .venue-art")]
+      .filter((node) => node.id !== "families");
     if (!("IntersectionObserver" in window)) {
       nodes.forEach((node) => node.classList.add("is-in"));
       return;
@@ -632,6 +1163,25 @@
       });
     }, { threshold: 0.05, rootMargin: "0px 0px 25% 0px" });
     nodes.forEach((node) => observer.observe(node));
+  }
+
+  function watchFamiliesPage() {
+    const families = document.getElementById("families");
+    if (!families || families.hidden || families.dataset.familiesPlayed === "1") return;
+    if (families.dataset.familiesWatching === "1") return;
+    families.dataset.familiesWatching = "1";
+    if (!("IntersectionObserver" in window)) {
+      playFamiliesPage(families);
+      return;
+    }
+    /* Wait until this page is clearly on screen — don't burn the choreography off-screen. */
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.28);
+      if (!visible) return;
+      observer.disconnect();
+      playFamiliesPage(families);
+    }, { threshold: [0.28, 0.4, 0.55] });
+    observer.observe(families);
   }
 
   function ensureCtx() {
@@ -648,19 +1198,39 @@
     if (!ctx) return;
     ctx.resume();
     const now = ctx.currentTime;
-    [1, 2.02, 2.76, 3.9].forEach((ratio, index) => {
+    const master = ctx.createGain();
+    master.gain.value = 1;
+    master.connect(ctx.destination);
+
+    /* Bright wedding manjira — loud, simple, hard to miss */
+    function clang(freq, at, level) {
       const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
-      osc.frequency.value = 528 * ratio;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.18 / (index + 1), now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+      osc2.type = "sine";
+      osc.frequency.value = freq;
+      osc2.frequency.value = freq * 2.76;
+      const g2 = ctx.createGain();
+      g2.gain.value = 0.45;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(level, at + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 1.4);
       osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 2.5);
-    });
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(master);
+      osc.start(at);
+      osc2.start(at);
+      osc.stop(at + 1.5);
+      osc2.stop(at + 1.5);
+    }
+
+    clang(1046.5, now, 0.35);
+    clang(1318.5, now + 0.12, 0.28);
+    clang(1568, now + 0.24, 0.24);
+    clang(2093, now + 0.4, 0.18);
+    clang(1174.7, now + 0.7, 0.22);
   }
 
   function stopDrone() {
@@ -1064,6 +1634,7 @@
         state.lit.add(button.dataset.diya);
         button.classList.add("just-lit");
         window.setTimeout(() => button.classList.remove("just-lit"), 800);
+        ringBell();
       }
       else state.lit.delete(button.dataset.diya);
       const blessing = $("#vowBlessing");
@@ -1093,5 +1664,7 @@
   initTilt();
   initTimeline();
   watchReveal();
+  watchFamiliesPage();
+  watchRitualIdle();
   window.setInterval(updateCountdown, 1000);
 })();
