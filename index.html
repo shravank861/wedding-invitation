@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2a2521">
+  <meta name="theme-color" content="#8a3a56">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wedding Invitation">
@@ -14,9 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js", "is-sealed");</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to invitation</a>
+  <a class="skip" href="#main">Skip to the invitation</a>
   <div class="ground" aria-hidden="true"></div>
   <div class="petals" id="petals" aria-hidden="true"></div>
 
@@ -31,113 +32,208 @@
   </div>
 
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
-    <symbol id="rose" viewBox="0 0 120 120">
-      <ellipse cx="30" cy="86" rx="18" ry="7" fill="#7d8f70" transform="rotate(-28 30 86)"/>
-      <ellipse cx="94" cy="78" rx="16" ry="6" fill="#6d7b62" transform="rotate(26 94 78)"/>
-      <ellipse cx="60" cy="40" rx="13" ry="18" fill="#e7b4ae" stroke="#c98480" stroke-width="0.6"/>
-      <ellipse cx="60" cy="80" rx="13" ry="18" fill="#e7b4ae" stroke="#c98480" stroke-width="0.6"/>
-      <ellipse cx="40" cy="60" rx="18" ry="13" fill="#f0c4be" stroke="#c98480" stroke-width="0.6"/>
-      <ellipse cx="80" cy="60" rx="18" ry="13" fill="#f0c4be" stroke="#c98480" stroke-width="0.6"/>
-      <ellipse cx="46" cy="46" rx="12" ry="15" fill="#e8b7b2" transform="rotate(-24 46 46)"/>
-      <ellipse cx="74" cy="46" rx="12" ry="15" fill="#e8b7b2" transform="rotate(24 74 46)"/>
-      <circle cx="60" cy="60" r="10" fill="#f7ddd8"/>
-      <circle cx="60" cy="60" r="4" fill="#d98984"/>
-      <path d="M16 36c14 2 16 16 8 22" fill="none" stroke="#c6a15b" stroke-width="1"/>
-      <path d="M104 32c-12 2-18 14-8 22" fill="none" stroke="#c6a15b" stroke-width="1"/>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="12" cy="10" r="2.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="12" cy="15" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9 9.5c.3 2.6 2.2 4.6 5 5l1-1.3-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="swastik" viewBox="0 0 100 100">
+      <path d="M50 50V14h36M50 50h36v36M50 50v36H14M50 50H14V14" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/>
+      <circle cx="32" cy="32" r="6" fill="currentColor"/>
+      <circle cx="68" cy="32" r="6" fill="currentColor"/>
+      <circle cx="68" cy="68" r="6" fill="currentColor"/>
+      <circle cx="32" cy="68" r="6" fill="currentColor"/>
     </symbol>
   </svg>
 
   <header class="cover" id="cover">
-    <div class="card3d" id="card3d">
-      <div class="pocket paper">
-        <div class="paper-inner">
-          <p class="om" data-cfg="copy.om"></p>
-          <p class="eyebrow" data-cfg="copy.joy"></p>
-          <h1 class="names">
-            <span data-person="groom"></span>
-            <em data-cfg="copy.and"></em>
-            <span data-person="bride"></span>
-          </h1>
-          <div class="rule" aria-hidden="true"></div>
-          <p class="request" data-cfg="copy.request"></p>
-          <p class="date-line" data-cfg="wedding.dateLine"></p>
-          <p class="muhurat" data-cfg="wedding.muhurat"></p>
-          <button type="button" class="gold-btn" id="enterBtn" data-cfg="copy.enter"></button>
-        </div>
-      </div>
+    <p class="kicker" data-cfg="cover.kicker"></p>
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope">
+        <div class="env-back" aria-hidden="true"></div>
 
-      <div class="flap paper" id="flap">
-        <div class="paper-inner">
-          <svg class="rose-corner rc-tl" aria-hidden="true"><use href="#rose"/></svg>
-          <svg class="rose-corner rc-tr" aria-hidden="true"><use href="#rose"/></svg>
-          <svg class="rose-corner rc-bl" aria-hidden="true"><use href="#rose"/></svg>
-          <svg class="rose-corner rc-br" aria-hidden="true"><use href="#rose"/></svg>
-          <p class="dear" id="dearLine" hidden></p>
-          <div class="arch-block">
-            <svg class="arch" viewBox="0 0 300 180" aria-hidden="true">
-              <path d="M26 176 V78 C26 22 274 22 274 78 V176" fill="none" stroke="#6d7b62" stroke-width="1.4"/>
-              <path d="M38 176 V82 C38 36 262 36 262 82 V176" fill="none" stroke="#c6a15b" stroke-width="0.8"/>
-            </svg>
-            <div class="arch-copy">
-              <p class="script" data-cfg="cover.title"></p>
-              <p class="for-you" data-cfg="cover.subtitle"></p>
+        <div class="letter" id="letter">
+          <div class="letter-inner">
+            <p class="letter-mantra">
+              <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
+              <span data-cfg="copy.invocation"></span>
+              <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
+            </p>
+            <img src="images/ganesha.webp" alt="Lord Ganesha" class="letter-god" width="495" height="640">
+            <p class="letter-blessing" data-cfg="cover.blessingMark"></p>
+            <h1 class="names">
+              <span data-person="groom"></span>
+              <em data-cfg="copy.and"></em>
+              <span data-person="bride"></span>
+            </h1>
+            <p class="letter-tease" data-cfg="copy.letterTease"></p>
+            <button type="button" class="gold-btn" id="enterBtn" data-cfg="copy.enter"></button>
+          </div>
+        </div>
+
+        <div class="pocket" aria-hidden="true">
+          <div class="pocket-paper"></div>
+          <svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path class="fold-shade-r" d="M100 0L50 50L100 100Z"/>
+            <path class="fold-shade-b" d="M0 100L50 58L100 100Z"/>
+            <path class="fold-line" d="M0 0L50 50L100 0"/>
+            <path class="fold-line fold-line-b" d="M0 100L50 58L100 100"/>
+          </svg>
+          <div class="pocket-text">
+            <p class="pocket-mark">
+              <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
+              <span data-cfg="cover.blessingMark"></span>
+              <svg class="sym" aria-hidden="true"><use href="#swastik"/></svg>
+            </p>
+            <p class="envelope-names">
+              <span data-person="groom"></span>
+              <em data-cfg="copy.and"></em>
+              <span data-person="bride"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flap" id="flap">
+          <div class="flap-face flap-front">
+            <div class="flap-paper">
+              <div class="flap-content">
+                <div class="flap-god" aria-hidden="true">
+                  <img src="images/ganesha.webp" alt="" width="495" height="640">
+                </div>
+                <div class="flap-address">
+                  <p class="flap-invite" data-cfg="cover.invitationLabel"></p>
+                  <p class="guest-name" id="guestOnEnvelope"></p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="seal-wrap">
-            <button type="button" class="seal" id="sealBtn" aria-label="Open the invitation">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="60" r="58" fill="#3e4a38"/>
-                <circle cx="60" cy="60" r="52" fill="none" stroke="#e6d3a4" stroke-width="1.5"/>
-                <circle cx="60" cy="60" r="44" fill="none" stroke="#c6a15b" stroke-width="0.7"/>
-                <g fill="none" stroke="#e6d3a4" stroke-width="0.9">
-                  <ellipse cx="60" cy="32" rx="5" ry="11"/>
-                  <ellipse cx="60" cy="88" rx="5" ry="11"/>
-                  <ellipse cx="32" cy="60" rx="11" ry="5"/>
-                  <ellipse cx="88" cy="60" rx="11" ry="5"/>
-                  <ellipse cx="40" cy="40" rx="5" ry="11" transform="rotate(-45 40 40)"/>
-                  <ellipse cx="80" cy="40" rx="5" ry="11" transform="rotate(45 80 40)"/>
-                  <ellipse cx="40" cy="80" rx="5" ry="11" transform="rotate(45 40 80)"/>
-                  <ellipse cx="80" cy="80" rx="5" ry="11" transform="rotate(-45 80 80)"/>
-                </g>
-                <circle cx="60" cy="60" r="16" fill="none" stroke="#e6d3a4" stroke-width="0.8"/>
-              </svg>
-              <span class="seal-letters" id="sealLetters"></span>
-              <span class="tassel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </button>
-          </div>
-          <p class="mantra" data-cfg="copy.invocation"></p>
-          <p class="tap-hint" data-cfg="cover.hint"></p>
+          <div class="flap-face flap-back" aria-hidden="true"><div class="flap-liner"></div></div>
         </div>
+
+        <button type="button" class="seal" id="sealBtn" aria-label="Open the invitation">
+          <span class="seal-glow" aria-hidden="true"></span>
+          <span class="seal-tassel" aria-hidden="true"></span>
+          <span class="seal-half seal-left" aria-hidden="true"></span>
+          <span class="seal-half seal-right" aria-hidden="true"></span>
+        </button>
       </div>
+      <p class="tap-hint" data-cfg="cover.tapHint"></p>
     </div>
+    <a class="scroll-cue" href="#main" aria-hidden="true" tabindex="-1">
+      <span data-cfg="cover.scrollCue"></span>
+      <i></i>
+    </a>
   </header>
 
   <main id="main">
     <section class="panel" id="families">
-      <p class="om" data-cfg="copy.om"></p>
+      <div class="ganesha-shrine">
+        <span class="shrine-ring" aria-hidden="true"></span>
+        <span class="shrine-ring shrine-ring--inner" aria-hidden="true"></span>
+        <img class="ganesha" src="images/ganesha.webp" alt="Lord Ganesha" width="495" height="640">
+      </div>
+      <p class="om"><svg class="sym" aria-hidden="true"><use href="#swastik"/></svg><span data-cfg="copy.om"></span><svg class="sym" aria-hidden="true"><use href="#swastik"/></svg></p>
+      <p class="mantra" data-cfg="copy.invocation"></p>
       <p class="eyebrow" data-cfg="copy.blessing"></p>
       <div class="family" id="groomFamily"></div>
       <p class="with" data-cfg="copy.and"></p>
       <div class="family" id="brideFamily"></div>
-      <div class="rule" aria-hidden="true"></div>
+      <div class="rule" aria-hidden="true"><svg class="sym"><use href="#swastik"/></svg></div>
       <p class="request" data-cfg="copy.together"></p>
-      <p class="date-line" data-cfg="wedding.dateLine"></p>
-      <p class="muhurat" data-cfg="wedding.muhurat"></p>
-    </section>
-
-    <section class="panel" id="countdownSection">
-      <h2 data-cfg="copy.countdownTitle"></h2>
-      <p class="lede" id="countdownSub" data-cfg="copy.countdownSub"></p>
-      <div class="ticks" id="ticks" aria-live="polite"></div>
+      <div class="scratch-block">
+        <svg width="0" height="0" aria-hidden="true">
+          <defs>
+            <clipPath id="heartShape" clipPathUnits="objectBoundingBox">
+              <path transform="scale(0.005, 0.0055555556)" d="M100,166 C132,134 188,108 188,66 C188,36 156,14 126,20 C110,23 104,36 100,48 C96,36 90,23 74,20 C44,14 12,36 12,66 C12,108 68,134 100,166 Z"/>
+            </clipPath>
+          </defs>
+        </svg>
+        <p class="lede" data-cfg="copy.scratchLead"></p>
+        <div class="scratch-stage">
+          <span class="heart-halo" aria-hidden="true"></span>
+          <div class="scratch" id="scratch">
+            <svg class="heart-outline" viewBox="0 0 200 180" aria-hidden="true">
+              <defs>
+                <radialGradient id="heartRose" cx="42%" cy="28%" r="78%">
+                  <stop offset="0%" stop-color="#fff1e4"/>
+                  <stop offset="28%" stop-color="#f0c27a"/>
+                  <stop offset="58%" stop-color="#c45b7a"/>
+                  <stop offset="100%" stop-color="#6e1230"/>
+                </radialGradient>
+                <linearGradient id="heartGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff6d8"/>
+                  <stop offset="35%" stop-color="#f0d7a4"/>
+                  <stop offset="68%" stop-color="#c9a24e"/>
+                  <stop offset="100%" stop-color="#7a5320"/>
+                </linearGradient>
+              </defs>
+              <path class="heart-fill" d="M100,166 C132,134 188,108 188,66 C188,36 156,14 126,20 C110,23 104,36 100,48 C96,36 90,23 74,20 C44,14 12,36 12,66 C12,108 68,134 100,166 Z"/>
+              <path class="heart-stroke" d="M100,166 C132,134 188,108 188,66 C188,36 156,14 126,20 C110,23 104,36 100,48 C96,36 90,23 74,20 C44,14 12,36 12,66 C12,108 68,134 100,166 Z"/>
+            </svg>
+            <canvas id="scratchCanvas" aria-hidden="true"></canvas>
+            <span class="scratch-gleam" aria-hidden="true"></span>
+            <p class="scratch-hint" data-cfg="copy.scratchHint"></p>
+            <span class="scratch-finger" aria-hidden="true">
+              <svg viewBox="0 0 48 64" width="36" height="48">
+                <path fill="currentColor" d="M20 2c2.8 0 5 2.4 5 5.4V28l1.2-.4c1.4-.4 2.8.6 2.8 2.1V36c0 .8-.2 1.5-.6 2.1 1.2.2 2.1 1.3 2.1 2.6v1.2c0 .8-.3 1.5-.8 2 1 .3 1.7 1.3 1.7 2.5v1c0 .9-.4 1.6-1 2.1.8.4 1.3 1.3 1.3 2.3v6.2c0 4.4-3.1 8-7.4 8H19c-5.5 0-10-4.5-10-10V30.5c0-2 1.2-3.8 3-4.5.5-.2 1-.3 1.5-.3V7.4C13.5 4.4 15.7 2 18.5 2H20z"/>
+                <circle cx="34" cy="18" r="3.2" fill="#f0d7a4" opacity=".9"/>
+              </svg>
+            </span>
+            <svg class="scratch-cue" viewBox="0 0 200 180" aria-hidden="true">
+              <path d="M48 108 C70 70, 110 58, 148 92"/>
+              <path class="cue-arrow" d="M138 86 l12 2 -6 10"/>
+            </svg>
+            <div class="revealed" id="revealed">
+              <p class="save-tag" data-cfg="copy.saveDate"></p>
+              <p class="date-line" data-cfg="wedding.dateLine"></p>
+              <p class="muhurat" data-cfg="wedding.muhurat"></p>
+              <div class="countline" id="countline" aria-live="polite">
+                <div class="count-grid" id="countGrid">
+                  <div class="count-unit">
+                    <strong data-count="days">0</strong>
+                    <span data-cfg="copy.days"></span>
+                  </div>
+                  <div class="count-unit">
+                    <strong data-count="hours">0</strong>
+                    <span data-cfg="copy.hours"></span>
+                  </div>
+                  <div class="count-unit">
+                    <strong data-count="minutes">0</strong>
+                    <span data-cfg="copy.minutes"></span>
+                  </div>
+                  <div class="count-unit">
+                    <strong data-count="seconds">0</strong>
+                    <span data-cfg="copy.seconds"></span>
+                  </div>
+                </div>
+                <p class="count-today" id="countToday" hidden data-cfg="copy.today"></p>
+              </div>
+            </div>
+          </div>
+          <p class="scratch-caption" data-cfg="copy.scratchHint"></p>
+        </div>
+      </div>
     </section>
 
     <section class="panel" id="eventsSection">
+      <img class="toran" src="images/toran.webp" alt="" aria-hidden="true" width="1000" height="529">
+      <p class="section-mark" data-cfg="copy.celebrationsMark"></p>
       <h2 data-cfg="copy.celebrationsTitle"></h2>
       <p class="lede" data-cfg="copy.celebrationsSub"></p>
       <div id="events"></div>
     </section>
 
     <section class="panel" id="vowsSection">
+      <img class="havan" src="images/havan-kund.webp" alt="" aria-hidden="true" width="640" height="496">
+      <p class="section-mark" data-cfg="copy.vowsMark"></p>
       <h2 data-cfg="copy.vowsTitle"></h2>
       <p class="lede" data-cfg="copy.vowsLead"></p>
       <div class="diyas" id="diyas"></div>
@@ -145,49 +241,40 @@
     </section>
 
     <section class="panel" id="venueSection">
+      <p class="section-mark" data-cfg="copy.venueMark"></p>
       <h2 data-cfg="copy.venueTitle"></h2>
+      <figure class="venue-art">
+        <img src="images/venue-palace.webp" alt="" width="960" height="730" loading="lazy">
+      </figure>
       <p class="venue-name" id="venueName"></p>
       <p id="venueAddress"></p>
       <p class="lede" id="venueNote" data-cfg="venue.note"></p>
       <div class="venue-actions">
-        <a class="text-btn" id="venueMap" target="_blank" rel="noopener" data-cfg="copy.openMaps"></a>
-        <button type="button" class="text-btn" id="venueCal" data-cfg="copy.addCalendar"></button>
+        <a class="text-btn" id="venueMap" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-cfg="copy.openMaps"></span></a>
+        <button type="button" class="text-btn" id="venueCal"><svg class="btn-icon" aria-hidden="true"><use href="#i-cal"/></svg><span data-cfg="copy.addCalendar"></span></button>
       </div>
+    </section>
+
+    <section class="panel" id="gallerySection">
+      <img class="elephants" src="images/elephants.webp" alt="" aria-hidden="true" width="900" height="491" loading="lazy">
+      <p class="section-mark" data-cfg="copy.galleryMark"></p>
+      <h2 data-cfg="copy.galleryTitle"></h2>
+      <p class="lede" data-cfg="copy.galleryLead"></p>
+      <div class="gallery" id="gallery"></div>
     </section>
 
     <section class="panel" id="rsvpSection">
       <h2 data-cfg="copy.rsvpTitle"></h2>
-      <p class="lede" data-cfg="rsvp.by"></p>
+      <p class="lede" data-cfg="copy.rsvpLead"></p>
       <form name="rsvp" id="rsvpForm" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="rsvp">
         <p class="hp"><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <input type="hidden" name="attending" id="attendingField" value="">
-        <input type="hidden" name="events" id="eventsField" value="">
-        <label class="field">
-          <span data-cfg="form.nameLabel"></span>
-          <input name="name" id="guestName" required autocomplete="name" maxlength="80">
-        </label>
-        <label class="field">
-          <span data-cfg="form.phoneLabel"></span>
-          <input name="phone" id="guestPhone" autocomplete="tel" inputmode="tel" maxlength="20">
-        </label>
+        <input type="hidden" name="name" id="guestName" value="">
+        <p class="reply-as" id="replyAs"></p>
         <div class="choice" role="group" aria-label="Reply">
           <button type="button" id="acceptBtn" data-cfg="copy.accept" aria-pressed="false"></button>
           <button type="button" id="declineBtn" data-cfg="copy.decline" aria-pressed="false"></button>
-        </div>
-        <div id="yesFields">
-          <label class="field">
-            <span data-cfg="form.guestsLabel"></span>
-            <select name="guests" id="guests"></select>
-          </label>
-          <label class="field">
-            <span data-cfg="form.mealLabel"></span>
-            <select name="meal" id="meal"></select>
-          </label>
-          <div class="field">
-            <span data-cfg="form.eventsLabel"></span>
-            <div class="checks" id="eventChecks"></div>
-          </div>
         </div>
         <label class="field">
           <span data-cfg="form.noteLabel"></span>
@@ -195,7 +282,7 @@
         </label>
         <p class="form-error" id="formError" role="alert"></p>
         <button type="submit" class="primary" data-cfg="form.submit"></button>
-        <button type="button" class="primary whatsapp" id="waBtn" data-cfg="form.whatsapp"></button>
+        <button type="button" class="primary whatsapp" id="waBtn"><svg class="btn-icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-cfg="form.whatsapp"></span></button>
       </form>
       <div id="rsvpThanks" hidden>
         <p class="thanks" id="thanksText"></p>
@@ -204,14 +291,16 @@
     </section>
 
     <footer class="panel footer">
+      <div class="rule" aria-hidden="true"><svg class="sym"><use href="#swastik"/></svg></div>
       <p class="eyebrow" data-cfg="copy.closing"></p>
       <p class="hashtag" data-cfg="copy.hashtag"></p>
       <p class="fine" data-cfg="copy.footerNote"></p>
+      <button type="button" class="text-btn reopen" id="reopenBtn"><span data-cfg="copy.reopen"></span></button>
     </footer>
   </main>
 
   <noscript>
-    <div class="panel"><p>Please enable JavaScript to open this invitation.</p></div>
+    <div class="panel"><p>Kindly enable JavaScript to receive this invitation.</p></div>
   </noscript>
 
   <script src="js/config.js"></script>

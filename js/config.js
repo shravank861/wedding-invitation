@@ -1,32 +1,40 @@
 /* Wedding invitation — edit this file, then redeploy.
    Netlify: drag this folder onto https://app.netlify.com/drop
    Replies collect under Netlify → Forms → "rsvp".
-   A guest link can greet them by name: ?to=Sharma%20family
+   A guest link greets them and signs their reply: ?to=Meera%20Aunty
    Leave whatsapp empty to hide the WhatsApp button. */
 
 window.INVITE = {
   meta: {
     title: "Aarav & Ananya | Wedding Invitation",
     description:
-      "Aarav and Ananya request the honour of your presence at their wedding celebrations on Sunday, 21 February 2027 in Jaipur.",
+      "With the blessings of Shri Ganesh, the Sharma and Kapoor families humbly request your gracious presence at the sacred wedding of Aarav and Ananya — Sunday, 21 February 2027, Jaipur.",
     robots: "noindex, nofollow",
   },
 
-  /* Palette from the floral seal card: cream, sage, blush, antique gold. */
+  /* Royal maroon and pink. Change any of these to restyle the card. */
   theme: {
-    cream: "#f6efe2",
-    ink: "#3c3328",
-    inkSoft: "#6e5e4c",
-    sage: "#6d7b62",
-    sageDeep: "#3e4a38",
-    gold: "#c6a15b",
-    goldDeep: "#8c6232",
-    blush: "#e4b2ad",
-    blushDeep: "#c47d78",
-    ground: "#2a2521",
+    cream: "#fff6f4",
+    ink: "#3a1420",
+    inkSoft: "#7a4154",
+    sage: "#8e1d42",
+    sageDeep: "#6e1230",
+    gold: "#e4c27a",
+    goldDeep: "#a9783c",
+    blush: "#f3b7c8",
+    blushDeep: "#c45b7a",
+    ground: "#8a3a56",
+  },
+
+  /* Fallback when the link has no ?to=. The link you send is the guest's name. */
+  guest: {
+    name: "Sharma family",
   },
 
   couple: {
+    /* "groom-first" (default) or "bride-first" — flips names on the cover,
+       families block, calendar titles, and {couple} in the RSVP message. */
+    order: "groom-first",
     groom: {
       first: "Aarav",
       last: "Sharma",
@@ -41,15 +49,20 @@ window.INVITE = {
     },
   },
 
-  /* Sample elders — replace with your parents' names. */
+  /* Sample elders — replace with your parents' names.
+     Shown as: honorific + couple name, then "Son/Daughter of" + parents.
+     honorific is the customary title: चि. (Chiranjeev) for the groom,
+     सौ.कां. (Saubhagyakankshini) for the bride. Leave empty to hide. */
   families: {
     groom: {
+      honorific: { en: "Chi.", hi: "चि." },
       role: { en: "Son of", hi: "सुपुत्र" },
       parents: "Smt. Sunita Sharma & Shri Vikram Sharma",
       parentsHindi: "श्रीमती सुनीता शर्मा एवं श्री विक्रम शर्मा",
       home: { en: "Jaipur", hi: "जयपुर" },
     },
     bride: {
+      honorific: { en: "Sau. Ka.", hi: "सौ.कां." },
       role: { en: "Daughter of", hi: "सुपुत्री" },
       parents: "Smt. Kavita Kapoor & Shri Rajeev Kapoor",
       parentsHindi: "श्रीमती कविता कपूर एवं श्री राजीव कपूर",
@@ -64,18 +77,24 @@ window.INVITE = {
     dateLine: { en: "Sunday, 21 February 2027", hi: "रविवार, 21 फ़रवरी 2027" },
     muhurat: {
       en: "Baraat 11:00 AM  ·  Pheras 12:30 PM",
-      hi: "बारात सुबह 11:00  ·  फेरे दोपहर 12:30",
+      hi: "बारात प्रातः 11:00  ·  फेरे दोपहर 12:30",
     },
   },
 
+  /* Main venue. name, address and note can be plain text or { en, hi }.
+     "Open in Maps" opens mapAddress in Google Maps. To pin an exact spot,
+     paste a Google Maps share link into mapUrl instead (it wins when set).
+     timeZone drives the dates shown on event cards (IANA name, e.g. "America/New_York"). */
   venue: {
-    name: "The Royal Lawns",
-    address: "Palace Road, Jaipur, Rajasthan",
+    name: { en: "The Royal Lawns", hi: "द रॉयल लॉन्स" },
+    address: { en: "Palace Road, Jaipur, Rajasthan", hi: "पैलेस रोड, जयपुर, राजस्थान" },
     note: {
-      en: "Lunch and reception follow the pheras, in the same lawns.",
-      hi: "फेरों के बाद यहीं दोपहर का भोजन और स्वागत समारोह है।",
+      en: "The wedding feast and reception will follow the pheras at the same venue.",
+      hi: "फेरों के उपरांत इसी स्थल पर प्रीतिभोज एवं स्वागत समारोह आयोजित है।",
     },
-    mapQuery: "Palace Road, Jaipur, Rajasthan",
+    mapAddress: "The Royal Lawns, Palace Road, Jaipur, Rajasthan",
+    mapUrl: "",
+    timeZone: "Asia/Kolkata",
   },
 
   /* Drop an mp3 in /audio and set the path. Empty uses a soft tanpura drone. */
@@ -90,188 +109,253 @@ window.INVITE = {
     events: true,
     vows: true,
     venue: true,
+    gallery: true,
     rsvp: true,
   },
 
   cover: {
-    title: { en: "Invitation", hi: "निमंत्रण" },
-    subtitle: { en: "For You", hi: "आपके लिए" },
-    hint: { en: "Tap the seal", hi: "मुहर को छुएँ" },
-    petals: 14,
+    kicker: { en: "By the grace of Shri Ganesh", hi: "श्री गणेश की कृपा से" },
+    invitationLabel: { en: "Humbly inviting", hi: "सादर आमंत्रित" },
+    blessingMark: { en: "॥ शुभ विवाह ॥", hi: "॥ शुभ विवाह ॥" },
+    tapHint: { en: "Touch the seal to receive our invitation", hi: "निमंत्रण ग्रहण करने हेतु मुहर स्पर्श करें" },
+    scrollCue: { en: "The invitation awaits within", hi: "निमंत्रण भीतर प्रतीक्षारत है" },
+    petals: 22,
   },
+
+  /* Leave gallery empty to show the illustrated placeholders. */
+  gallery: [],
+  placeholders: [
+    {
+      src: "images/gallery-couple.webp",
+      caption: { en: "Together before Agni", hi: "अग्नि के समक्ष" },
+      alt: { en: "The couple at the sacred fire", hi: "अग्नि के समक्ष युगल" },
+    },
+    {
+      src: "images/gallery-bride.webp",
+      caption: { en: "The bride", hi: "वधू" },
+      alt: { en: "Portrait of the bride", hi: "वधू का चित्र" },
+    },
+    {
+      src: "images/gallery-groom.webp",
+      caption: { en: "The groom", hi: "वर" },
+      alt: { en: "Portrait of the groom", hi: "वर का चित्र" },
+    },
+  ],
 
   copy: {
     om: "ॐ",
     invocation: "ॐ  श्री गणेशाय नमः",
-    joy: { en: "With joy in our hearts", hi: "हर्ष के साथ" },
-    and: { en: "and", hi: "एवं" },
+    joy: { en: "With joy in our hearts", hi: "हर्षोल्लास सहित" },
+    and: { en: "weds", hi: "संग" },
     request: {
-      en: "request the honour of your presence at their wedding celebrations",
-      hi: "आपको अपने विवाह समारोह में सादर आमंत्रित करते हैं",
+      en: "humbly request the honour of your gracious presence at their sacred wedding",
+      hi: "अपने शुभ विवाह के पावन अवसर पर आपको सादर आमंत्रित करते हैं",
     },
     together: {
-      en: "Together they invite you to their wedding celebrations",
-      hi: "वे आपको अपने विवाह समारोह में सादर आमंत्रित करते हैं",
+      en: "Both families humbly request the honour of your gracious presence and blessings as their children unite in the sacred bond of matrimony",
+      hi: "इस पावन परिणय-बंधन के शुभ अवसर पर दोनों परिवार आपकी गरिमामयी उपस्थिति एवं शुभाशीर्वाद हेतु सादर प्रार्थी हैं",
     },
     blessing: {
-      en: "With the blessings of the Almighty and both families",
-      hi: "ईश्वर और दोनों परिवारों के आशीर्वाद से",
+      en: "With the divine grace of Shri Ganesh and the blessings of our elders",
+      hi: "श्री गणेश जी की असीम कृपा एवं पूज्य बुजुर्गों के आशीर्वाद से",
     },
-    enter: { en: "Read the invitation", hi: "निमंत्रण पढ़ें" },
-    countdownTitle: { en: "Counting down", hi: "उलटी गिनती" },
-    countdownSub: { en: "Until we say “I do”", hi: "सात फेरों तक" },
-    today: { en: "Today is the day", hi: "आज वह शुभ दिन है" },
+    enter: { en: "Kindly step inside", hi: "कृपया पधारें" },
+    letterTease: {
+      en: "Together with our families, we humbly seek your presence and blessings",
+      hi: "परिवारजनों सहित, आपकी उपस्थिति एवं आशीर्वाद की विनम्र प्रार्थना",
+    },
+    replyAs: { en: "With regards, {name}", hi: "सादर, {name}" },
+    scratchAria: {
+      en: "Scratch the golden heart with your finger to reveal the auspicious date",
+      hi: "शुभ तिथि देखने हेतु सुनहरे हृदय को उंगली से धीरे से खुरचें",
+    },
+    scratchLead: {
+      en: "The auspicious muhurat awaits — scratch the heart gently to reveal it",
+      hi: "शुभ मुहूर्त प्रतीक्षारत है — हृदय को धीरे से खुरचकर देखें",
+    },
+    scratchHint: { en: "Scratch here", hi: "यहाँ खुरचें" },
+    saveDate: { en: "The auspicious day", hi: "शुभ तिथि" },
+    galleryMark: { en: "॥ शुभ आरंभ ॥", hi: "॥ शुभ आरंभ ॥" },
+    galleryTitle: { en: "Blessed beginnings", hi: "मंगलमय यात्रा" },
+    galleryLead: {
+      en: "Moments from the journey that brings us before the sacred fire",
+      hi: "वो पावन पल, जो हमें अग्नि के समक्ष ले आए",
+    },
+    countdownTitle: { en: "Counting the auspicious days", hi: "शुभ घड़ी की प्रतीक्षा" },
+    countdownSub: { en: "Until the seven sacred vows", hi: "सात फेरों तक" },
+    today: { en: "The auspicious day has arrived", hi: "आज वह शुभ दिन है" },
     days: { en: "Days", hi: "दिन" },
     hours: { en: "Hours", hi: "घंटे" },
     minutes: { en: "Minutes", hi: "मिनट" },
     seconds: { en: "Seconds", hi: "सेकंड" },
-    celebrationsTitle: { en: "The celebrations", hi: "समारोह" },
+    celebrationsMark: { en: "॥ मांगलिक कार्यक्रम ॥", hi: "॥ मांगलिक कार्यक्रम ॥" },
+    celebrationsTitle: { en: "Sacred Rituals", hi: "मंगल उत्सव" },
     celebrationsSub: {
-      en: "Three days, one family, a lot of dancing",
-      hi: "तीन दिन, एक परिवार, और बहुत सा नाच-गाना",
+      en: "Each ritual a prayer, each moment a blessing — kindly grace them with your presence",
+      hi: "प्रत्येक रस्म एक प्रार्थना, प्रत्येक क्षण एक आशीर्वाद — कृपया पधारकर शोभा बढ़ाएँ",
     },
-    vowsTitle: { en: "Seven steps", hi: "सात फेरे" },
+    attire: { en: "Attire", hi: "परिधान" },
+    vowsMark: { en: "॥ सप्तपदी ॥", hi: "॥ सप्तपदी ॥" },
+    vowsTitle: { en: "Seven Sacred Vows", hi: "सात पावन वचन" },
     vowsLead: {
-      en: "Tap each diya. When all seven are lit, a blessing appears.",
-      hi: "हर दीप जलाएँ। सातों जलते ही आशीर्वाद प्रकट होगा।",
+      en: "Kindly light a diya for each vow taken before Agni Dev, and bless the couple",
+      hi: "अग्निदेव के समक्ष लिए गए प्रत्येक वचन हेतु एक-एक दीप प्रज्वलित करें और नवदंपति को आशीर्वाद दें",
     },
     vowsDone: {
-      en: "May these seven steps keep you together, always.",
-      hi: "ये सात फेरे आपको जन्म-जन्म साथ रखें।",
+      en: "With Agni Dev as witness, may these seven vows bind them for seven lifetimes.",
+      hi: "अग्निदेव साक्षी रहें — ये सात वचन उन्हें सात जन्मों तक साथ रखें।",
     },
-    venueTitle: { en: "Venue", hi: "स्थान" },
-    openMaps: { en: "Open in Maps", hi: "मानचित्र खोलें" },
-    addCalendar: { en: "Add to calendar", hi: "कैलेंडर में जोड़ें" },
-    rsvpTitle: { en: "Will you join us?", hi: "क्या आप पधारेंगे?" },
-    accept: { en: "Joyfully accept", hi: "सहर्ष स्वीकार" },
-    decline: { en: "Regretfully decline", hi: "खेद के साथ असमर्थ" },
-    closing: { en: "With love and blessings", hi: "प्रेम और आशीर्वाद सहित" },
+    venueMark: { en: "॥ शुभ स्थल ॥", hi: "॥ शुभ स्थल ॥" },
+    venueTitle: { en: "Where we unite", hi: "जहाँ बंधन होगा" },
+    openMaps: { en: "Find the way", hi: "मार्ग देखें" },
+    addCalendar: { en: "Save the date", hi: "तिथि सहेजें" },
+    rsvpTitle: { en: "Your presence is our blessing", hi: "आपकी उपस्थिति ही हमारा आशीर्वाद" },
+    rsvpLead: {
+      en: "Kindly let us know if you will grace the occasion. Our celebration is incomplete without your blessings.",
+      hi: "कृपया सूचित करें कि आप पधार सकेंगे। आपके आशीर्वाद के बिना यह उत्सव अधूरा है।",
+    },
+    accept: { en: "We shall gladly attend", hi: "हम अवश्य पधारेंगे" },
+    decline: { en: "Blessings from afar", hi: "दूर से शुभाशीष" },
+    closing: { en: "Eagerly awaiting your presence", hi: "दर्शनाभिलाषी" },
     hashtag: "#AaravWedsAnanya",
     footerNote: {
-      en: "Aarav & Ananya",
-      hi: "आरव और अनन्या",
+      en: "With humble regards — the Sharma & Kapoor families",
+      hi: "विनीत — शर्मा एवं कपूर परिवार",
     },
+    reopen: { en: "Return to the envelope", hi: "निमंत्रण-पत्र पर लौटें" },
   },
 
+  /* The seven vows of the Saptapadi, one diya each. */
   vows: [
-    { en: "Nourishment", hi: "आहार" },
+    { en: "Nourishment", hi: "अन्न" },
     { en: "Strength", hi: "बल" },
-    { en: "Prosperity", hi: "समृद्धि" },
-    { en: "Happiness", hi: "सुख" },
-    { en: "Family", hi: "परिवार" },
-    { en: "Through every season", hi: "हर ऋतु" },
-    { en: "Friendship, always", hi: "सदा साथ" },
+    { en: "Prosperity", hi: "धन-धान्य" },
+    { en: "Joy & wisdom", hi: "सुख-ज्ञान" },
+    { en: "Family", hi: "संतान-परिवार" },
+    { en: "Health", hi: "आरोग्य" },
+    { en: "Lifelong friendship", hi: "आजीवन सखा" },
   ],
 
+  /* Sacred Rituals timeline — edit freely.
+     • Order on the page = order in this array
+     • Remove an event: delete its object, or set enabled: false
+     • Add an event: copy a block, give it a unique id, update name/times/art
+     • Per-event venue (optional): venue: { name, address, mapAddress }
+       or mapAddress alone to keep the main venue name with a different pin */
   events: [
     {
       id: "ganesh",
+      enabled: true,
       name: { en: "Ganesh Puja", hi: "गणेश पूजा" },
       start: "2027-02-19T09:00:00+05:30",
       end: "2027-02-19T10:00:00+05:30",
-      time: { en: "9:00 AM", hi: "सुबह 9:00 बजे" },
+      time: { en: "9:00 AM", hi: "प्रातः 9:00 बजे" },
       note: {
-        en: "A quiet start, invoking Lord Ganesha",
-        hi: "भगवान गणेश के आशीर्वाद से शुभारंभ",
+        en: "We begin by seeking the blessings of Vighnaharta Shri Ganesh",
+        hi: "विघ्नहर्ता श्री गणेश के आशीर्वाद से मंगल शुभारंभ",
       },
-      dress: { en: "Traditional", hi: "पारंपरिक वस्त्र" },
+      dress: { en: "Traditional attire", hi: "पारंपरिक परिधान" },
+      art: "images/evt-ganesh.webp",
       accent: "#c47a3a",
     },
     {
       id: "haldi",
+      enabled: true,
       name: { en: "Haldi", hi: "हल्दी" },
       start: "2027-02-19T11:00:00+05:30",
       end: "2027-02-19T13:00:00+05:30",
-      time: { en: "11:00 AM onwards", hi: "सुबह 11:00 बजे से" },
+      time: { en: "11:00 AM onwards", hi: "प्रातः 11:00 बजे से" },
       note: {
-        en: "Wear yellow, expect to get messy",
-        hi: "पीले वस्त्र पहनें — रंग लग सकता है",
+        en: "The sacred turmeric ritual, blessing the couple with a radiant new beginning",
+        hi: "मंगल हल्दी की रस्म — नवजीवन के उज्ज्वल आरंभ का आशीर्वाद",
       },
-      dress: { en: "Yellow", hi: "पीला" },
+      dress: { en: "Shades of yellow", hi: "पीत परिधान" },
+      art: "images/evt-haldi.webp",
       accent: "#d4a017",
     },
     {
       id: "mehendi",
+      enabled: true,
       name: { en: "Mehendi", hi: "मेहंदी" },
       start: "2027-02-19T16:00:00+05:30",
       end: "2027-02-19T19:00:00+05:30",
-      time: { en: "4:00 PM onwards", hi: "शाम 4:00 बजे से" },
+      time: { en: "4:00 PM onwards", hi: "सायं 4:00 बजे से" },
       note: {
-        en: "Henna, music, and a long afternoon",
-        hi: "मेहंदी, संगीत और एक लंबी दोपहर",
+        en: "Henna, folk songs and heartfelt blessings for the bride",
+        hi: "मेहंदी, लोकगीत एवं वधू के लिए मंगलकामनाएँ",
       },
-      dress: { en: "Green or jewel tones", hi: "हरा या गहरे रंग" },
+      dress: { en: "Green and jewel tones", hi: "हरित एवं रत्न-वर्ण परिधान" },
+      art: "images/evt-mehendi.webp",
       accent: "#6e8b4f",
     },
     {
       id: "sangeet",
+      enabled: true,
       name: { en: "Sangeet", hi: "संगीत" },
       start: "2027-02-20T19:00:00+05:30",
       end: "2027-02-20T23:00:00+05:30",
-      time: { en: "7:00 PM onwards", hi: "शाम 7:00 बजे से" },
+      time: { en: "7:00 PM onwards", hi: "सायं 7:00 बजे से" },
       note: {
-        en: "Music, dance performances and dinner",
-        hi: "संगीत, नृत्य और रात्रिभोज",
+        en: "An evening of music, dance and togetherness, followed by dinner",
+        hi: "संगीत, नृत्य एवं आत्मीयता की संध्या, तत्पश्चात रात्रिभोज",
       },
-      dress: { en: "Festive, bright", hi: "चमकदार पारंपरिक" },
+      dress: { en: "Festive attire", hi: "उत्सवी परिधान" },
+      art: "images/evt-sangeet.webp",
       accent: "#8c4a6a",
     },
     {
       id: "wedding",
-      name: { en: "Wedding", hi: "विवाह" },
+      enabled: true,
+      name: { en: "Shubh Vivah", hi: "शुभ विवाह" },
       start: "2027-02-21T11:00:00+05:30",
       end: "2027-02-21T16:30:00+05:30",
       time: {
         en: "Baraat 11:00 AM  ·  Pheras 12:30 PM",
-        hi: "बारात 11:00  ·  फेरे 12:30",
+        hi: "बारात प्रातः 11:00  ·  फेरे दोपहर 12:30",
       },
       note: {
-        en: "Lunch and reception to follow",
-        hi: "तत्पश्चात भोज एवं स्वागत",
+        en: "Pheras before the sacred fire, followed by the wedding feast and reception",
+        hi: "पवित्र अग्नि के समक्ष फेरे, तत्पश्चात प्रीतिभोज एवं स्वागत समारोह",
       },
-      dress: { en: "Traditional silks", hi: "रेशमी पारंपरिक वस्त्र" },
+      dress: { en: "Traditional silks", hi: "पारंपरिक रेशमी परिधान" },
+      art: "images/evt-wedding.webp",
       accent: "#8e2f3a",
     },
   ],
 
   rsvp: {
-    by: { en: "Let us know by 1 February 2027", hi: "कृपया 1 फ़रवरी 2027 तक बताएँ" },
     whatsapp: "",
-    maxGuests: 6,
     thankYou: {
-      en: "Your reply has been received. We cannot wait to celebrate with you.",
-      hi: "आपका उत्तर मिल गया। उत्सव में आपका स्वागत है।",
+      en: "Thank you — your reply has reached us. We eagerly await the honour of welcoming you.",
+      hi: "धन्यवाद — आपका उत्तर हमें प्राप्त हुआ। आपके स्वागत की हमें उत्सुकता से प्रतीक्षा है।",
     },
     declined: {
-      en: "Thank you for telling us. You will be missed.",
-      hi: "बताने के लिए धन्यवाद। आपकी कमी खलेगी।",
+      en: "Thank you for your kind words. Your blessings will be with us on the sacred day.",
+      hi: "आपके स्नेह के लिए धन्यवाद। पावन दिवस पर आपका आशीर्वाद हमारे साथ रहेगा।",
     },
-    messageTemplate:
-      "Radhe Radhe. This is {name} ({guests} guest/s). We will {answer} the wedding of {groom} and {bride}. Celebrations: {events}. {note}",
+    /* Tokens: {name} {answer} {couple} {groom} {bride} {note}
+       Prefer {couple} — it follows couple.order (bride-first / groom-first). */
+    messageTemplate: {
+      en: "Jai Shri Ganesh. This is {name}. We shall {answer} the wedding of {couple}. {note}",
+      hi: "जय श्री गणेश। मैं {name}। हम {couple} के शुभ विवाह में {answer}। {note}",
+    },
+    acceptedAnswer: { en: "gladly attend", hi: "अवश्य पधारेंगे" },
+    declinedAnswer: { en: "regretfully be unable to attend", hi: "उपस्थित न हो सकेंगे, किंतु आशीर्वाद भेजते हैं" },
   },
 
   form: {
-    nameLabel: { en: "Your name", hi: "आपका नाम" },
-    phoneLabel: { en: "Phone", hi: "फ़ोन" },
-    guestsLabel: { en: "Number of guests", hi: "अतिथियों की संख्या" },
-    mealLabel: { en: "Meal", hi: "भोजन" },
-    eventsLabel: { en: "Which celebrations?", hi: "कौन से समारोह?" },
-    noteLabel: { en: "A note or blessing", hi: "संदेश या आशीर्वाद" },
-    submit: { en: "Send reply", hi: "उत्तर भेजें" },
-    whatsapp: { en: "Send RSVP on WhatsApp", hi: "व्हाट्सऐप पर उत्तर भेजें" },
+    noteLabel: { en: "Your blessings for the couple", hi: "नवदंपति के लिए आपका आशीर्वाद" },
+    submit: { en: "Send our reply", hi: "उत्तर भेजें" },
+    submitYes: { en: "Confirm with joy", hi: "सहर्ष स्वीकार" },
+    submitNo: { en: "Send our blessings", hi: "शुभाशीष भेजें" },
+    whatsapp: { en: "Reply on WhatsApp", hi: "व्हाट्सऐप पर उत्तर दें" },
     needChoice: {
-      en: "Please accept or decline first.",
-      hi: "कृपया पहले स्वीकार या असमर्थ चुनें।",
+      en: "Kindly let us know whether you will be able to attend.",
+      hi: "कृपया बताएँ कि आप पधार सकेंगे या नहीं।",
     },
     error: {
-      en: "That did not send. Please try again.",
-      hi: "उत्तर नहीं गया। कृपया फिर कोशिश करें।",
+      en: "Your reply could not be sent. Kindly try once more.",
+      hi: "उत्तर नहीं भेजा जा सका। कृपया पुनः प्रयास करें।",
     },
   },
-
-  meals: [
-    { value: "vegetarian", en: "Vegetarian", hi: "शाकाहारी" },
-    { value: "jain", en: "Jain", hi: "जैन" },
-    { value: "non-vegetarian", en: "Non-vegetarian", hi: "मांसाहारी" },
-  ],
 };
