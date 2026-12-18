@@ -241,8 +241,8 @@ body:has(.panel.is-in) .petals { opacity: 0.14; }
 
 .dock {
   position: fixed;
-  top: auto;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  top: max(14px, env(safe-area-inset-top));
+  bottom: auto;
   right: 12px;
   z-index: 8;
   display: flex;
