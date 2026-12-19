@@ -15,6 +15,13 @@
     audio: { ctx: null, nodes: [], el: null, on: false },
   };
   const RITUAL_IDLE_MS = 30000;
+  const PARCHMENT_PEEK = 0.26;
+  const PULL_DRAG_PX = 78;
+  const PULL_FINISH_DRAG = 0.82;
+  const PULL_FINISH_RELEASE = 0.46;
+  const PULL_SNAP_OPEN = 0.32;
+  const PULL_DRAG_CURVE = 0.68;
+  const PULL_TAP_MAX_PX = 14;
 
   const $ = (sel) => document.querySelector(sel);
   const guestTo = new URLSearchParams(location.search).get("to");
@@ -48,6 +55,23 @@
       return withLast && person.lastHindi ? `${person.hindi} ${person.lastHindi}` : person.hindi;
     }
     return withLast && person.last ? `${person.first} ${person.last}` : person.first;
+  }
+
+  function nameOnOneLine(text) {
+    return String(text || "").replace(/ /g, "\u00a0");
+  }
+
+  function parentsLineHtml(text) {
+    const raw = String(text || "").trim();
+    if (!raw) return "";
+    const parts = raw.split(/\s*(?:&|एवं)\s*/).filter((part) => part.trim());
+    const join = state.lang === "hi" ? " एवं " : " & ";
+    if (parts.length <= 1) {
+      return `<span class="name-phrase">${esc(nameOnOneLine(raw))}</span>`;
+    }
+    return parts
+      .map((part) => `<span class="name-phrase">${esc(nameOnOneLine(part.trim()))}</span>`)
+      .join(`<span class="name-join">${esc(join)}</span>`);
   }
 
   function coupleOrder() {
@@ -114,7 +138,7 @@
       el.textContent = t(lookup(el.dataset.cfg));
     });
     document.querySelectorAll("[data-person]").forEach((el) => {
-      const next = personName(el.dataset.person, false);
+      const next = nameOnOneLine(personName(el.dataset.person, false));
       el.dataset.nameText = next;
       if (el.classList.contains("is-written") || el.querySelector(".ch")) {
         writeTextLine(el, { instant: true, text: next });
@@ -153,13 +177,13 @@
       const home = t(family.home);
       const honorific = t(family.honorific);
       const essence = t(family.essence);
-      const fullName = personName(side, true);
+      const fullName = nameOnOneLine(personName(side, true));
       node.innerHTML = `
         <h3>${honorific ? `<small class="honorific">${esc(honorific)}</small>` : ""}<span class="person-name" data-name-text="${esc(fullName)}">${esc(fullName)}</span></h3>
         ${essence ? `<p class="essence">${esc(essence)}</p>` : ""}
         <p class="lineage">
           ${t(family.role) ? `<span class="role">${esc(t(family.role))}</span>` : ""}
-          ${parents ? `<span class="parents">${esc(parents)}</span>` : ""}
+          ${parents ? `<span class="parents">${parentsLineHtml(parents)}</span>` : ""}
         </p>
         ${home ? `<p class="fine">${esc(home)}</p>` : ""}
       `;
@@ -237,35 +261,95 @@
     return (cfg.venue && cfg.venue.timeZone) || "Asia/Kolkata";
   }
 
+  function eventDayGroups(events) {
+    const groups = [];
+    events.forEach((event, index) => {
+      const dayKey = event.start.slice(0, 10);
+      const last = groups[groups.length - 1];
+      if (last && last.dayKey === dayKey) last.items.push({ event, index });
+      else groups.push({ dayKey, items: [{ event, index }] });
+    });
+    return groups;
+  }
+
+  function renderEventArticle(event, index, compact) {
+    const place = venueFor(event);
+    const ownPlace = event.venue ? t(event.venue.name) || t(event.venue.address) : "";
+    const compactClass = compact ? " event--compact" : "";
+    return `
+      <article class="event${compactClass}" style="--accent:${esc(event.accent || "#c45b7a")};--i:${index}">
+        <span class="event-node" aria-hidden="true"><i></i></span>
+        <div class="event-arch">
+          <img class="event-art" src="${esc(event.art || "images/ganesha.webp")}" alt="" loading="lazy">
+        </div>
+        <h3 data-name-text="${esc(nameOnOneLine(t(event.name)))}">${esc(nameOnOneLine(t(event.name)))}</h3>
+        <p class="event-time">${esc(t(event.time))}</p>
+        <p class="event-note">${esc(t(event.note))}</p>
+        ${ownPlace ? `<p class="event-place">${esc(ownPlace)}</p>` : ""}
+        ${!compact && event.dress ? `<p class="dress"><span>${esc(t(cfg.copy.attire))}</span> ${esc(t(event.dress))}</p>` : ""}
+        ${event.id === "wedding" ? `<div class="event-actions">
+          <a href="${esc(venueMapLink(place))}" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(t(cfg.copy.openMaps))}</span></a>
+          <i class="event-sep" aria-hidden="true">✦</i>
+          <button type="button" data-ics="${esc(event.id)}"><svg class="btn-icon" aria-hidden="true"><use href="#i-cal"/></svg><span>${esc(t(cfg.copy.addCalendar))}</span></button>
+        </div>` : ""}
+      </article>`;
+  }
+
   function renderEvents() {
     const root = document.getElementById("events");
     const locale = state.lang === "hi" ? "hi-IN" : "en-GB";
     const events = activeEvents();
+    const zone = timeZone();
 
-    root.innerHTML = events.map((event, index) => {
-      const start = new Date(event.start);
-      const zone = timeZone();
-      const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: zone }).format(start);
-      const place = venueFor(event);
-      const ownPlace = event.venue ? t(event.venue.name) || t(event.venue.address) : "";
+    root.innerHTML = eventDayGroups(events).map((group) => {
+      const start = new Date(group.items[0].event.start);
+      const date = new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        timeZone: zone,
+      }).format(start);
+      const peekDate = new Intl.DateTimeFormat(locale, {
+        day: "numeric",
+        month: "short",
+        timeZone: zone,
+      }).format(start);
+      const stacked = group.items.length > 1;
+      const dayClass = `event-day event-day--scroll${stacked ? " event-day--stacked" : ""}`;
       return `
-        <article class="event" style="--accent:${esc(event.accent || "#c45b7a")};--i:${index}">
-          <span class="event-node" aria-hidden="true"><i></i></span>
-          <div class="event-arch">
-            <img class="event-art" src="${esc(event.art || "images/ganesha.webp")}" alt="" loading="lazy">
+        <section class="${dayClass}" style="--pull:${PARCHMENT_PEEK}">
+          <div class="parchment-tie">
+            <p class="parchment-peek-label">${esc(peekDate)}</p>
+            <div class="parchment-visual">
+              <div class="parchment-roll-wrap">
+                <div class="parchment-roll-cap">
+                  <picture>
+                    <source type="image/webp" srcset="images/parchment-roll-cutout.webp" />
+                    <img
+                      class="parchment-roll-img"
+                      src="images/parchment-roll-cutout.png"
+                      width="1096"
+                      height="405"
+                      alt=""
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+                <button type="button" class="parchment-pull" aria-label="${esc(t(cfg.copy.parchmentPullAria))}">
+                  <span class="parchment-pull-hit" aria-hidden="true"></span>
+                  <span class="parchment-pull-stem" aria-hidden="true"></span>
+                  <span class="parchment-pull-cord" aria-hidden="true"></span>
+                  <span class="parchment-pull-tassel" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <p class="parchment-hint">${esc(t(cfg.copy.parchmentHint))}</p>
           </div>
-          <p class="event-date">${esc(date)}</p>
-          <h3>${esc(t(event.name))}</h3>
-          <p class="event-time">${esc(t(event.time))}</p>
-          <p class="event-note">${esc(t(event.note))}</p>
-          ${ownPlace ? `<p class="event-place">${esc(ownPlace)}</p>` : ""}
-          ${event.dress ? `<p class="dress"><span>${esc(t(cfg.copy.attire))}</span> ${esc(t(event.dress))}</p>` : ""}
-          ${event.id === "wedding" ? `<div class="event-actions">
-            <a href="${esc(venueMapLink(place))}" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(t(cfg.copy.openMaps))}</span></a>
-            <i class="event-sep" aria-hidden="true">✦</i>
-            <button type="button" data-ics="${esc(event.id)}"><svg class="btn-icon" aria-hidden="true"><use href="#i-cal"/></svg><span>${esc(t(cfg.copy.addCalendar))}</span></button>
-          </div>` : ""}
-        </article>`;
+          <p class="event-date parchment-date">${esc(date)}</p>
+          <div class="event-day__row">
+            ${group.items.map(({ event, index }) => renderEventArticle(event, index, stacked)).join("")}
+          </div>
+        </section>`;
     }).join("");
 
     watchEvents();
@@ -343,7 +427,7 @@
     document.body.classList.toggle("lang-hi", state.lang === "hi");
     $("#langBtn").textContent = state.lang === "hi" ? "En" : "हिं";
     $("#langBtn").setAttribute("aria-label", state.lang === "hi" ? "English" : "हिन्दी");
-    $("#venueName").textContent = t(cfg.venue.name);
+    $("#venueName").textContent = nameOnOneLine(t(cfg.venue.name));
     $("#venueAddress").textContent = t(cfg.venue.address);
     const venueImg = document.querySelector(".venue-art img");
     if (venueImg) venueImg.alt = t(cfg.copy.venueScene);
@@ -602,7 +686,7 @@
 
     for (let i = 0; i < names.length; i += 1) {
       const el = names[i];
-      const text = el.dataset.nameText || el.textContent || "";
+      const text = nameOnOneLine(el.dataset.nameText || el.textContent || "");
       el.dataset.nameText = text;
       await writeTextLine(el, {
         text,
@@ -696,25 +780,15 @@
     window.setTimeout(() => card.classList.add("is-settled"), 1400);
   }
 
-  function setRitualEntryPath(card) {
+  function revealEventCard(card, options = {}) {
     if (!card) return;
-    const cards = ritualCards();
-    const index = Math.max(0, cards.indexOf(card));
-    const vw = Math.max(320, window.innerWidth);
-    const vh = Math.max(480, window.innerHeight);
-    const pattern = index % 3;
-    const fromX = pattern === 0 ? vw * 0.42 : pattern === 1 ? -vw * 0.42 : vw * (Math.random() * 0.12 - 0.06);
-    const fromY = -(vh * (0.92 + (index % 2) * 0.12));
-    const fromRot = pattern === 0 ? 28 : pattern === 1 ? -28 : 10;
-    card.style.setProperty("--from-x", fromX.toFixed(1));
-    card.style.setProperty("--from-y", fromY.toFixed(1));
-    card.style.setProperty("--from-rot", String(fromRot));
-  }
-
-  function revealEventCard(card) {
-    if (!card) return;
-    card.classList.remove("is-settled", "is-linked");
-    setRitualEntryPath(card);
+    const { instant = false } = options;
+    card.classList.remove("is-linked");
+    if (instant && card.classList.contains("is-in")) {
+      settleEventCard(card);
+      return;
+    }
+    card.classList.remove("is-settled");
     /* Retrigger fall-in if the card was already revealed once. */
     if (card.classList.contains("is-in")) {
       card.classList.remove("is-in");
@@ -785,7 +859,7 @@
     card.classList.add("is-copy-in");
     const title = card.querySelector("h3");
     if (title) {
-      const text = title.dataset.nameText || title.textContent || "";
+      const text = nameOnOneLine(title.dataset.nameText || title.textContent || "");
       title.dataset.nameText = text;
       await writeTextLine(title, {
         text,
@@ -796,56 +870,236 @@
     }
   }
 
-  async function playRitualCard(card) {
-    if (!card || card.classList.contains("is-linked")) return;
+  async function playRitualDay(day) {
+    if (!day || day.dataset.ritualQueued === "1") return;
+    const cards = [...day.querySelectorAll(".event")];
+    if (!cards.length || cards.every((card) => card.classList.contains("is-linked"))) return;
+    day.dataset.ritualQueued = "1";
+    const stacked = day.classList.contains("event-day--stacked");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     state.timelineLocked = true;
-    revealEventCard(card);
-    /* Wait for the off-screen fall + bounce, then animate the card copy. */
-    if (!reduce) await waitMs(1180);
-    await revealEventCopy(card);
-    if (!reduce) await waitMs(220);
-    const cards = ritualCards();
-    const index = cards.indexOf(card);
-    if (index >= 0) await animateTimelineTo(progressToCard(cards, index), reduce ? 0 : 920);
-    linkEventCard(card);
+
+    if (stacked && !reduce) {
+      revealEventCard(cards[0]);
+      await waitMs(200);
+      revealEventCard(cards[1]);
+      await waitMs(1500);
+      await revealEventCopy(cards[0]);
+      await revealEventCopy(cards[1]);
+    } else {
+      for (let i = 0; i < cards.length; i += 1) {
+        const card = cards[i];
+        if (card.classList.contains("is-linked")) continue;
+        revealEventCard(card);
+        if (!reduce) await waitMs(1680);
+        await revealEventCopy(card);
+        if (!reduce) await waitMs(160);
+      }
+    }
+
+    const allCards = ritualCards();
+    const lastCard = cards[cards.length - 1];
+    const index = allCards.indexOf(lastCard);
+    if (index >= 0) await animateTimelineTo(progressToCard(allCards, index), reduce ? 0 : 920);
+    cards.forEach((card) => linkEventCard(card));
+    day.classList.remove("is-scroll-sealed");
+    day.classList.add("is-day-linked");
+    syncParchmentReady();
     if (!reduce) ringBell();
     if (allRitualsLinked()) state.timelineLocked = false;
   }
 
-  function queueRitualCard(card) {
-    if (!card || card.dataset.ritualQueued === "1") return;
-    card.dataset.ritualQueued = "1";
-    ritualCardChain = ritualCardChain.then(() => playRitualCard(card)).catch(() => {});
+  function armScrollDay(day) {
+    if (!day?.classList.contains("event-day--scroll")) return;
+    if (day.classList.contains("is-day-linked") || day.classList.contains("is-thread-open")) return;
+    day.classList.add("is-scroll-sealed");
+    const pull = parseFloat(day.style.getPropertyValue("--pull"));
+    if (!Number.isFinite(pull) || pull < PARCHMENT_PEEK) {
+      day.style.setProperty("--pull", String(PARCHMENT_PEEK));
+    }
+  }
+
+  function syncParchmentReady() {
+    const days = [...document.querySelectorAll("#events .event-day--scroll")];
+    const eventsRoot = document.getElementById("events");
+    days.forEach((day) => {
+      day.classList.remove("is-parchment-ready", "is-parchment-waiting");
+      if (
+        day.classList.contains("is-scroll-sealed")
+        && !day.classList.contains("is-day-linked")
+        && !day.classList.contains("is-thread-open")
+        && day.dataset.ritualQueued !== "1"
+      ) {
+        day.classList.add("is-parchment-ready", "is-parchment-waiting");
+      }
+    });
+    if (eventsRoot) {
+      eventsRoot.classList.toggle("is-scroll-gallery", days.some((day) => day.classList.contains("is-scroll-sealed")));
+    }
+  }
+
+  function showParchmentGallery() {
+    [...document.querySelectorAll("#events .event-day--scroll")].forEach(armScrollDay);
+    syncParchmentReady();
+  }
+
+  function queueRitualDay(day) {
+    if (!day || day.dataset.ritualQueued === "1") return;
+    ritualCardChain = ritualCardChain.then(() => playRitualDay(day)).catch(() => {});
   }
 
   function watchEvents() {
+    const days = [...document.querySelectorAll("#events .event-day")];
     const cards = ritualCards();
-    if (!cards.length) return;
+    if (!days.length || !cards.length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      cards.forEach((card) => {
-        revealEventCard(card);
-        card.classList.add("is-copy-in");
-        linkEventCard(card);
+      days.forEach((day) => {
+        day.style.setProperty("--pull", "1");
+        day.classList.add("is-thread-open");
+        queueRitualDay(day);
       });
       setTimelineProgress(1);
       state.timelineLocked = false;
       return;
     }
     if (!("IntersectionObserver" in window)) {
-      cards.forEach((card) => queueRitualCard(card));
+      showParchmentGallery();
+      bindParchmentPull();
       return;
     }
     setTimelineProgress(0);
     state.timelineLocked = true;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        queueRitualCard(entry.target);
+    const section = document.getElementById("eventsSection");
+    if (section) {
+      let primed = false;
+      const galleryObs = new IntersectionObserver((entries) => {
+        if (!entries[0]?.isIntersecting || primed) return;
+        primed = true;
+        showParchmentGallery();
+        galleryObs.disconnect();
+      }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
+      galleryObs.observe(section);
+    }
+    bindParchmentPull();
+  }
+
+  function bindParchmentPull() {
+    const root = document.getElementById("events");
+    if (!root || root.dataset.threadBound === "1") return;
+    root.dataset.threadBound = "1";
+    const pullState = { active: null };
+
+    function setPull(day, value) {
+      const pull = Math.max(PARCHMENT_PEEK, Math.min(1, value));
+      day.style.setProperty("--pull", pull.toFixed(3));
+      day.classList.toggle("is-thread-pulling", pull > PARCHMENT_PEEK + 0.03);
+      return pull;
+    }
+
+    function pullFromDrag(startPull, deltaY) {
+      const raw = startPull + deltaY / PULL_DRAG_PX;
+      const span = 1 - PARCHMENT_PEEK;
+      if (span <= 0) return raw;
+      const t = Math.max(0, Math.min(1, (raw - PARCHMENT_PEEK) / span));
+      const eased = PARCHMENT_PEEK + t ** PULL_DRAG_CURVE * span;
+      return eased;
+    }
+
+    function animatePullTo(day, target, duration = 460) {
+      const from = parseFloat(day.style.getPropertyValue("--pull")) || PARCHMENT_PEEK;
+      const t0 = performance.now();
+      return new Promise((resolve) => {
+        function frame(now) {
+          const t = Math.min(1, (now - t0) / duration);
+          const eased = 1 - (1 - t) ** 2.35;
+          setPull(day, from + (target - from) * eased);
+          if (t < 1) requestAnimationFrame(frame);
+          else resolve();
+        }
+        requestAnimationFrame(frame);
       });
-    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
-    cards.forEach((card) => observer.observe(card));
+    }
+
+    function finishParchmentPull(day) {
+      if (!day || day.dataset.ritualQueued === "1") return;
+      setPull(day, 1);
+      day.classList.remove("is-parchment-ready", "is-parchment-waiting", "is-scroll-sealed", "is-thread-pulling");
+      day.classList.add("is-thread-open");
+      [...day.querySelectorAll(".event")].forEach((card) => revealEventCard(card, { instant: true }));
+      pullState.active = null;
+      queueRitualDay(day);
+    }
+
+    root.addEventListener("pointerdown", (event) => {
+      const handle = event.target.closest(".parchment-pull");
+      if (!handle) return;
+      const day = handle.closest(".event-day--scroll.is-scroll-sealed.is-parchment-ready");
+      if (!day) return;
+      event.preventDefault();
+      const startPull = parseFloat(day.style.getPropertyValue("--pull")) || PARCHMENT_PEEK;
+      const now = performance.now();
+      pullState.active = {
+        day,
+        startY: event.clientY,
+        startX: event.clientX,
+        startPull,
+        startT: now,
+        lastY: event.clientY,
+        lastT: now,
+        moved: false,
+        handle,
+      };
+      handle.classList.add("is-pulling");
+      handle.setPointerCapture(event.pointerId);
+    });
+
+    root.addEventListener("pointermove", (event) => {
+      if (!pullState.active) return;
+      const { day, startY, startPull, startX } = pullState.active;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.hypot(dx, dy) > 6) pullState.active.moved = true;
+      pullState.active.lastY = event.clientY;
+      pullState.active.lastT = performance.now();
+      const pull = setPull(day, pullFromDrag(startPull, dy));
+      if (pull >= PULL_FINISH_DRAG) finishParchmentPull(day);
+    });
+
+    async function endPull(event) {
+      if (!pullState.active) return;
+      const { day, handle, startY, startPull, startX, startT, lastY, lastT, moved } = pullState.active;
+      handle.classList.remove("is-pulling");
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+      const dy = event.clientY - startY;
+      const pull = setPull(day, pullFromDrag(startPull, dy));
+      const dt = Math.max(16, lastT - startT);
+      const flick = (lastY - startY) / dt;
+      pullState.active = null;
+
+      const tapOpen = !moved && Math.hypot(event.clientX - startX, dy) <= PULL_TAP_MAX_PX;
+      if (tapOpen) {
+        await animatePullTo(day, 1, 380);
+        finishParchmentPull(day);
+        return;
+      }
+
+      if (pull >= PULL_FINISH_RELEASE || (flick > 0.55 && pull >= PARCHMENT_PEEK + 0.06)) {
+        finishParchmentPull(day);
+        return;
+      }
+      if (pull >= PULL_SNAP_OPEN) {
+        await animatePullTo(day, 1, 340);
+        finishParchmentPull(day);
+        return;
+      }
+
+      day.classList.add("is-thread-rebound");
+      await animatePullTo(day, PARCHMENT_PEEK, 420);
+      day.classList.remove("is-thread-rebound", "is-thread-pulling");
+    }
+
+    root.addEventListener("pointerup", endPull);
+    root.addEventListener("pointercancel", endPull);
   }
 
   function noteRitualUserInput() {
@@ -1087,6 +1341,14 @@
     canvas.addEventListener("pointerleave", endStroke);
   }
 
+  function armVenueTitleMotion(title, reduce) {
+    if (!title || reduce) return;
+    [...title.querySelectorAll(".ch")].forEach((ch, index) => {
+      ch.style.setProperty("--glyph-i", String(index));
+    });
+    title.classList.add("is-venue-title-alive");
+  }
+
   async function playVenuePage(root) {
     if (!root || root.dataset.venuePlayed === "1") return;
     root.dataset.venuePlayed = "1";
@@ -1104,13 +1366,14 @@
         delay: reduce ? 0 : 60,
         perGlyph: 46,
       });
+      armVenueTitleMotion(title, reduce);
     }
     if (!reduce) await waitMs(160);
     root.classList.add("is-venue-copy");
     const nameEl = document.getElementById("venueName");
     if (nameEl && nameEl.textContent.trim()) {
       await writeTextLine(nameEl, {
-        text: nameEl.textContent,
+        text: nameOnOneLine(nameEl.textContent),
         instant: reduce,
         delay: reduce ? 0 : 40,
         perGlyph: 36,
@@ -1139,12 +1402,17 @@
       playVenuePage(root);
       return;
     }
+    const rect = root.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > window.innerHeight * 0.06) {
+      playVenuePage(root);
+      return;
+    }
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.22);
+      const visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.1);
       if (!visible) return;
       observer.disconnect();
       playVenuePage(root);
-    }, { threshold: [0.22, 0.35, 0.5] });
+    }, { threshold: [0.1, 0.22, 0.4], rootMargin: "0px 0px 12% 0px" });
     observer.observe(root);
   }
 
