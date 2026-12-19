@@ -345,7 +345,7 @@ window.INVITE = {
   ],
 
   rsvp: {
-    whatsapp: "917222949706",
+    whatsapp: "917987216566",
     /*
       Google Form collector (preferred). Create a Form with 3 questions:
         1) Name (short answer)
